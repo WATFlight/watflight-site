@@ -98,7 +98,7 @@ export function NewsFeaturedMedia({ slides, width, height, sizes, priority = fal
       <div role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${total}`}>
         {frame}
       </div>
-      <div className="mt-6 flex items-center justify-end gap-6">
+      <div className="relative z-[5] mt-6 flex items-center justify-end gap-6">
         <p aria-live="polite" aria-atomic="true" className="type-meta tabular-nums tracking-[0.2em] text-ink">
           {String(index + 1).padStart(2, "0")} <span className="px-2 text-ink-2">/</span> {String(total).padStart(2, "0")}
         </p>

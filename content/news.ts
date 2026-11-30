@@ -69,6 +69,9 @@ export const newsHero = {
   eyebrow: "NEWS",
   title: "LATEST FROM WATFLIGHT.",
   intro: "Development updates, milestones, build progress, team news, and press coverage.",
+  /** Interface labels on the featured story card (not story content). */
+  featuredLabel: "Featured story",
+  readLabel: "READ ARTICLE",
 };
 
 /** Labels on the article pages. */

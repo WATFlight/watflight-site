@@ -42,6 +42,13 @@ export const assetSlots = {
   ),
 
   // About Us 262:80
+  // "Meet the team" portraits, supplied by the owner. They are only cropped to 4:5 (and scaled down where the
+  // source is larger): never upscaled, retouched or regenerated. Hiram's is the illustrated avatar the owner chose.
+  "ABOUT-TEAM-JACKIE": slot(800, 1000, "/images/about/team-lead-jackie.jpg", "Jackie.jpg (2160x3240), crop x=241 y=0 w=1674 h=2093, scaled to 800x1000, JPEG q90."),
+  "ABOUT-TEAM-SHAOFU": slot(520, 650, "/images/about/team-lead-shaofu.jpg", "Shaofu.jpg (1067x1067), crop x=285 y=152 w=520 h=650 at native size, JPEG q90."),
+  "ABOUT-TEAM-HIRAM": slot(783, 979, "/images/about/team-lead-hiram-avatar.jpg", "Hiram.jpg (980x979), a cartoon bird used as Hiram's avatar by the owner's choice, crop x=110 y=0 w=783 h=979 at native size, JPEG q90."),
+  "ABOUT-TEAM-MANYA": slot(560, 700, "/images/about/team-lead-manya.jpg", "Manya.png (800x800), crop x=125 y=11 w=560 h=700 at native size, JPEG q90."),
+  "ABOUT-TEAM-DANICA": slot(800, 1000, "/images/about/team-lead-danica.jpg", "danica.jpg (1202x1681), crop x=0 y=95 w=1190 h=1488 (the last 12 columns, a dark scan edge, are left out), scaled to 800x1000, JPEG q90."),
   "ABOUT-HERO": slot(
     729,
     397,
