@@ -32,8 +32,9 @@ Downloaded from the asset URLs returned by the Home design-context call; no temp
 | `public/images/home/development-progress-blueprints.png` | `image 11` | Source for the three development-progress crops |
 | `public/images/home/sponsors/*.png` (8 files) | `image 16, 23, 18, 19, 20, 24, 22, 25` | Sponsor logo sources, untouched (raster fills; names are read from the wordmark printed in each logo). The marquee uses the white versions in `sponsors/white/` |
 | `public/images/home/sponsors/white/*.png` (8 files) | same layers | One-colour white logo artwork made from the sources above, see "Sponsor logo treatment" |
-| `public/images/brand/watflight-lockup-dark.svg` | header `LOGO` | The same vector as the lockup with its fills changed to `#050505` (paths untouched); shown while the header is on its light theme |
-| `public/images/brand/watflight-lockup.svg` | header `LOGO` | Header and footer logo (the exact vector; replaces the earlier temporary lockup) |
+| `public/images/brand/watflight-lockup-dark.svg` | header `LOGO` | The same vector as the lockup with its fills changed to `#050505` (paths untouched); source of the header's light-theme variant |
+| `public/images/brand/watflight-lockup.svg` | header `LOGO` | Footer logo (the exact vector; replaces the earlier temporary lockup); also the source of the header variants and the favicon |
+| `public/images/brand/watflight-header-lockup.svg`, `-dark.svg` | owner refinement | Header logo: the two lockup vectors with only the wordmark scaled to 87% about the mark's vertical centre and set 9.5 units from it (was 10.7), viewBox narrowed to 192.28; the mark, height (36px) and header height are unchanged |
 | `public/images/brand/watflight-wordmark-dark.svg` | `WATFLIGHT-wordmark 1` (Join band) | Wordmark in the cream Join band |
 | `public/images/icons/support.svg`, `airplane-departure.svg`, `arrow-right.svg` | `Vector`, `streamline-cyber-color:airplane-departure`, `ant-design:arrow-right-outlined` | "Partner with us" diagram |
 | `public/images/icons/social-linkedin.svg`, `social-instagram.svg`, `social-discord.svg` | footer `akar-icons:*` | Footer social links |
