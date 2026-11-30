@@ -2,6 +2,8 @@
 // changes are the two owner-approved corrections ("designing", "unmanned") and "PCB" for "PBC".
 // Nothing here is invented: the faculty advisor list is intentionally empty (see below).
 
+import type { AssetSlotId } from "@/content/assets";
+
 export type AboutAction = {
   label: string;
   href: string;
@@ -57,19 +59,30 @@ export const journey = {
 export type TeamMember = {
   name: string;
   role: string;
+  /** Portrait slot in content/assets.ts, with the alt text for that picture. */
+  portrait: { slot: Extract<AssetSlotId, `ABOUT-TEAM-${string}`>; alt: string };
 };
 
 export const team = {
   /** Anchor target of the Home "Explore our teams" button (/about#leadership). */
   id: "leadership",
   title: "meet the team",
-  // Roster and titles are provisional (decision D2). The portrait frames stay empty in the comp, so
-  // there is deliberately no image field: no legacy portrait is reused and none is invented.
+  // The five team leads, with the names, roles and photographs the owner supplied. The Figma comp drew four
+  // empty portrait frames; Danica (Business Lead) is the fifth, on the same card. Hiram's picture is a cartoon
+  // avatar the owner chose, not a photograph.
   members: [
-    { name: "JACKIE", role: "Founder & Team Director" },
-    { name: "SHAOFU", role: "Founder & Mechanical Lead" },
-    { name: "HIRAM", role: "Electrical Lead" },
-    { name: "MANYA", role: "Software Lead" },
+    { name: "JACKIE", role: "Founder & Team Director", portrait: { slot: "ABOUT-TEAM-JACKIE", alt: "Portrait of Jackie" } },
+    { name: "SHAOFU", role: "Founder & Mechanical Lead", portrait: { slot: "ABOUT-TEAM-SHAOFU", alt: "Portrait of Shaofu" } },
+    {
+      name: "HIRAM",
+      role: "Electrical Lead",
+      portrait: {
+        slot: "ABOUT-TEAM-HIRAM",
+        alt: "Hiram’s avatar: a cartoon of a grey bird in front of a yellow circle with a Chinese character",
+      },
+    },
+    { name: "MANYA", role: "Software Lead", portrait: { slot: "ABOUT-TEAM-MANYA", alt: "Portrait of Manya" } },
+    { name: "DANICA", role: "Business Lead", portrait: { slot: "ABOUT-TEAM-DANICA", alt: "Portrait of Danica" } },
   ] satisfies TeamMember[],
 };
 
