@@ -49,7 +49,7 @@ export function SponsorshipHero() {
         <FramedPhoto
           slot="SPONSORSHIP-HERO"
           alt={sponsorshipHero.imageAlt}
-          sizes="(min-width: 1440px) 632px, (min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 1440px) 632px, (min-width: 1024px) 43vw, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
           priority
         />
       </PageContainer>

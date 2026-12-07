@@ -7,8 +7,8 @@
 // register of items to confirm is in docs/rebuild-notes.md ("Join the Team page"). The export's footer
 // column reads "New & Blog"; the shared footer's own wording ("News & Blog") is kept.
 //
-// Imagery: the five pictures are crops of the export (see content/assets.ts) and are illustrative
-// AI-generated images, not documentation of real team activity. Each alt text says "Illustrative image".
+// Imagery: the five pictures are owner-supplied illustrative AI-generated images (see content/assets.ts),
+// not documentation of real team activity. Each alt text says "Illustrative image".
 
 import type { AssetSlotId } from "@/content/assets";
 
@@ -26,7 +26,7 @@ export const joinHero = {
   learn: { label: "LEARN MORE", href: "#subteams", hiddenLabel: "about the subteams" },
   image: {
     slot: "JOIN-HERO",
-    alt: "Illustrative image of three students in dark hoodies working on a long metal aircraft wing in a workshop, under a WATFlight banner.",
+    alt: "Illustrative image of three people working on a carbon-fiber wing section at a workshop bench, one measuring it with a caliper.",
   },
 } satisfies {
   eyebrow: string;
@@ -50,8 +50,8 @@ export type Subteam = {
 
 export const joinSubteams = {
   id: "subteams",
-  eyebrow: "SUBTEAMS",
-  title: "THREE SUBTEAMS. ONE SHARED MISSION.",
+  // One heading, no separate label: the label used to repeat "SUBTEAMS" above the title (owner request).
+  title: "SUBTEAMS",
   description:
     "Each team plays a key role in designing, building, and testing our aircraft. Regardless of your background, there is a place for you at WATFlight.",
   teams: [
@@ -68,7 +68,7 @@ export const joinSubteams = {
       icon: "wrench",
       image: {
         slot: "JOIN-SUBTEAM-1",
-        alt: "Illustrative close-up of a dark, glossy carbon-fibre cylinder with a flared end in a workshop.",
+        alt: "Illustrative image of hands fitting a bracket to a carbon-fiber spar running through aluminum wing ribs, beside a caliper and fasteners.",
       },
     },
     {
@@ -84,7 +84,7 @@ export const joinSubteams = {
       icon: "chip",
       image: {
         slot: "JOIN-SUBTEAM-2",
-        alt: "Illustrative image of hands wiring a dense circuit assembly with orange cables.",
+        alt: "Illustrative image of hands tightening a terminal on a power-distribution board, beside a multimeter and an aircraft battery bay.",
       },
     },
     {
@@ -100,7 +100,7 @@ export const joinSubteams = {
       icon: "braces",
       image: {
         slot: "JOIN-SUBTEAM-3",
-        alt: "Illustrative image of a laptop showing code and a three-dimensional aircraft view, with a student in glasses beside it.",
+        alt: "Illustrative image of hands at a keyboard in front of two monitors, one showing a 3D aircraft model and the other a flight-path chart.",
       },
     },
   ] satisfies readonly Subteam[],
@@ -167,6 +167,6 @@ export const joinProjectCta = {
   action: { label: "EXPLORE THE CURRENT PROJECT", href: "/projects" },
   image: {
     slot: "JOIN-CTA",
-    alt: "Illustrative image of a pale aircraft with a front propeller and long wings on a reflective hangar floor.",
+    alt: "Illustrative image of a white aircraft fuselage and carbon-fiber wing root resting on a workbench in a dim workshop.",
   } satisfies { slot: Extract<AssetSlotId, `JOIN-${string}`>; alt: string },
 };

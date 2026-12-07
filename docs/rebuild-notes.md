@@ -28,7 +28,7 @@ Downloaded from the asset URLs returned by the Home design-context call; no temp
 |---|---|---|
 | `public/images/home/hero-aircraft.png` | `image 10` | Hero photo |
 | `public/images/home/earth-horizon.png` | `GLOBE` | Mission image |
-| `public/images/home/hydrogen-electric-uav-program.png` | `Screenshot 2026-10-28 at 9.25.59 PM 1` | Project image beside the project card (owner approved showing it; see "Needs verification" below) |
+| (692x290 export, since removed) | `Screenshot 2026-10-28 at 9.25.59 PM 1` | Was the project image beside the project card; replaced, see "Image refinement (2026-12-04)" |
 | `public/images/home/development-progress-blueprints.png` | `image 11` | Source for the three development-progress crops |
 | `public/images/home/sponsors/*.png` (8 files) | `image 16, 23, 18, 19, 20, 24, 22, 25` | Sponsor logo sources, untouched (raster fills; names are read from the wordmark printed in each logo). The marquee uses the white versions in `sponsors/white/` |
 | `public/images/home/sponsors/white/*.png` (8 files) | same layers | One-colour white logo artwork made from the sources above, see "Sponsor logo treatment" |
@@ -45,9 +45,9 @@ Not used from the Home frame: `image 21`, the `bxs:download` icon (no Sponsor Pa
 
 - **LAUNCH BLOCKER: faculty advisors (About).** The Figma About frame shows "Dr. John Doe" (Department of Mechanical & Mechatronics Engineering) and "Dr. Jane Doe" (Department of Electrical & Computer Engineering). They are placeholders and must not ship. `content/about.ts` therefore keeps `facultyAdvisory.advisors` empty and `FacultyAdvisory` renders nothing (no heading, no rule, no empty box) while it is empty. To launch the section, the team must supply real advisors (name, department, institution, and a portrait with alt text only if one exists) and add them to that array. No names, portraits, departments or biographies were invented.
 - **Journey dates (About, D5):** "2025 Founded", "2025 Early Development", "2026 Autonomous Aviation" and "TODAY Current Stage" are transcribed from the frame and are provisional. They have not been verified against the team's records and no "current development stage" claim may be added until they are. The text is unchanged from Figma, including the missing full stop on the first three descriptions.
-- **About hero photo provenance (`ABOUT-HERO`):** the exact `Rectangle 39` export is used, as instructed. The picture looks illustrative rather than documentary (people in black WATFlight apparel at a workshop bench, a WATFlight banner and a whiteboard of design notes). Confirm it is an approved photo of the team, and that anyone recognisable in it has agreed to its use. The alt text describes only what is visible and does not call the people team members.
+- **About hero photo provenance (`ABOUT-HERO`):** replaced on 2026-12-04 by an illustrative picture with no faces or branding (see "Image refinement (2026-12-04)"); the rest of this item describes the earlier Figma export. Earlier: the exact `Rectangle 39` export was used, as instructed. The picture looks illustrative rather than documentary (people in black WATFlight apparel at a workshop bench, a WATFlight banner and a whiteboard of design notes). Confirm it is an approved photo of the team, and that anyone recognisable in it has agreed to its use. The alt text describes only what is visible and does not call the people team members.
 - **Team roster (About):** five leads, with the names, roles and pictures the owner supplied: JACKIE (Founder & Team Director), SHAOFU (Founder & Mechanical Lead), HIRAM (Electrical Lead), MANYA (Software Lead), DANICA (Business Lead). The first four names and titles match the frame (D2); Danica is the owner's fifth. See "Team portraits" under the About page.
-- **Home project image (`HOME-PROJECT`, `content/assets.ts`):** shown at the owner's request. The raster has a spec readout baked into the artwork (wingspan 2.8 m, payload 2.0 kg, cruise speed 25 m/s). No approved text supports those figures and the Current Project frame gives no quantitative specifications. They are unverified technical claims: confirm them with the team, or swap in an export without the overlay before this goes live. The alt text deliberately does not repeat the numbers. To remove the image, set the slot's `path` back to `null`.
+- **Home project image (`HOME-PROJECT`, `content/assets.ts`):** replaced on 2026-12-04 by an illustrative picture with no text or figures (see "Image refinement (2026-12-04)"); the rest of this item describes the earlier Figma screenshot. Earlier: shown at the owner's request. The raster has a spec readout baked into the artwork (wingspan 2.8 m, payload 2.0 kg, cruise speed 25 m/s). No approved text supports those figures and the Current Project frame gives no quantitative specifications. They are unverified technical claims: confirm them with the team, or swap in an export without the overlay before this goes live. The alt text deliberately does not repeat the numbers. To remove the image, set the slot's `path` back to `null`.
 - **Current Project (`/projects`): every technical claim, the roadmap and the pictures are unverified.** The full register is under "Current Project page" below ("Unverified claims"). In short: the program name and the hydrogen-electric / long-endurance / low-emission / autonomous statements, the four component descriptions, the specification rows (qualitative only, no figures were added), the roadmap stages printed inside the roadmap picture (and its filled-versus-hollow markers, which read as progress), the "current iteration" and "current program" wording, and the four gallery photographs, one of which has handwritten targets baked into the artwork (endurance, take-off mass, cruise efficiency, hydrogen storage pressure, dimensions). All of it is the approved frame's own content, shown for the local milestone, and must be confirmed by the team before launch.
 
 ## Hidden on purpose
@@ -203,7 +203,7 @@ Built from the About frame, the Design System frame (`77:2`) and the shared shel
 
 | Saved as | Figma layer | Used for |
 |---|---|---|
-| `public/images/about/about-hero-workshop-team.png` (1823x863 source) | `Rectangle 39` (image fill) | Hero photo, slot `ABOUT-HERO` in `content/assets.ts` |
+| (1823x863 source, since removed) | `Rectangle 39` (image fill) | Was the hero photo, slot `ABOUT-HERO`; replaced, see "Image refinement (2026-12-04)" |
 | `public/images/about/timeline-marker.svg` (22x22) | `Group 35` | Timeline markers |
 | `public/images/about/subteam-mechanical-wrench.svg` (30x30) | `clarity:wrench-line` | Mechanical card icon |
 | `public/images/about/subteam-electrical-circuit-board.svg` (24x24) | `codicon:circuit-board` | Electrical card icon |
@@ -273,10 +273,10 @@ Built from the Current Project frame, the Design System frame (`77:2`) and the s
 | `roadmap-flight.svg` (335x125, 2.1 KB) | original SVG redraw (reference: same raster, crop x=1240 y=149) | Roadmap illustration 4 (Flight), `PROJ-ROADMAP-4` |
 
 The single roadmap raster (`project-roadmap.png`, 1630x398) that the first version of this page showed was **removed from the project** when the roadmap was rebuilt as live HTML and CSS (see "Roadmap rebuilt as semantic HTML/CSS" below). The four illustrations were first kept as raster crops of it and were then replaced by the original SVG redraws above (see "Roadmap rebuilt as semantic HTML/CSS" below); nothing of the raster itself remains in the project.
-| `gallery-airframe-assembly.png` (1672x941) | `image 32` | Gallery 1, `PROJ-GALLERY-1` |
-| `gallery-systems-whiteboard.png` (1672x941) | `image 33` | Gallery 2, `PROJ-GALLERY-2` |
-| `gallery-flight-software-monitors.png` (666x572) | `Screenshot 2026-10-30 at 9.38.14 PM 1` | Gallery 3, `PROJ-GALLERY-3` |
-| `gallery-runway-flight.png` (682x566) | `Screenshot 2026-10-30 at 9.39.10 PM 1` | Gallery 4, `PROJ-GALLERY-4` |
+| (1672x941 export, since removed) | `image 32` | Was Gallery 1, `PROJ-GALLERY-1` |
+| (1672x941 export, since removed) | `image 33` | Was Gallery 2, `PROJ-GALLERY-2` |
+| (666x572 export, since removed) | `Screenshot 2026-10-30 at 9.38.14 PM 1` | Was Gallery 3, `PROJ-GALLERY-3` |
+| (682x566 export, since removed) | `Screenshot 2026-10-30 at 9.39.10 PM 1` | Was Gallery 4, `PROJ-GALLERY-4` |
 | `spec-propulsion-lightning-charge.svg` (33x33) | `bi:lightning-charge` | Propulsion row icon |
 | `spec-flight-control-gear.svg` (30.3333x30.3333) | `akar-icons:gear` | Flight Control row icon, inside its 34px box at the frame's 1.83px inset |
 | `spec-target-performance-bar-graph.svg` (31x31) | `entypo:bar-graph` | Target Performance row icon |
@@ -294,7 +294,7 @@ Applied: "Hydrogen=electric" to "Hydrogen-electric" (as instructed); "low emissi
 - **Components:** "Generates electrical power from hydrogen." (propulsion); "Manages and distributes power to onboard systems." (power system); "Handles autonomy, navigation and control." (flight control stack); "Integrated systems enable efficient, autonomous flight." (UAV platform). The four renders are shown beside them; what each render actually depicts is unverified, so they are decorative (`alt=""`) and the titles carry the meaning.
 - **Specification rows (qualitative only):** Propulsion "Hydrogen-electric architecture and system configuration"; Flight Control "Flight controller and software stack for autonomous operation"; Target Performance "Range, endurance, altitude and payload targets for the current program" (the frame names the targets but gives no values, and none were added); Aircraft "Airframe configuration and key design characteristics". The intro line "Key components and target specifications for the current iteration of our hydrogen-electric UAV" asserts that a current iteration exists.
 - **Roadmap (now live text; the wording was transcribed from the frame's roadmap picture and is still unverified):** CONCEPT "Concept + Design: Define requirements and develop the initial aircraft design."; SIMULATION "Simulation + Systems: Develop and test autonomy, propulsion, and system integration in simulation."; INTEGRATION "Hardware Integration + Testing: Integrate subsystems and conduct ground and flight testing."; FLIGHT "Flight Testing / Future Development: Full flight testing and continued iteration towards long-endurance autonomous operation." The picture draws the first three markers filled and the fourth hollow, which sighted readers will take as progress, and the page keeps that visual state (decorative, hidden from assistive technology). The page states **no dates and no completion or current-stage claim** in words, but the markers say it visually: the team must confirm it before launch, or the markers should be made neutral. Also "Our development roadmap takes the aircraft from concept through design, testing and flight."
-- **Pictures:** the hero aircraft (white, blue accents, rear propeller, WATFLIGHT livery) and all four gallery photographs look illustrative rather than documentary. Confirm provenance, that they show the real aircraft and team, and that anyone recognisable agreed to their use. Gallery 2 (`image 33`) has handwritten engineering notes baked into the artwork, legible in the source file: "Endurance > 4 hr", "MTOW < 25 kg", "Cruise η > 0.7", "H2 Storage: 700 bar", dimensions "3.2 m" and "1.1 m", and a "Next Steps" checklist. At the frame's 441px size they are too small to read, but they are unverified technical figures in the shipped file; swap the export if they should not ship. Alt texts describe only what is visible and never repeat those figures. The Home project image carries its own separate readout (see above).
+- **Pictures:** the four gallery pictures were replaced on 2026-12-04 by sharper illustrative candidates with no text or figures (see "Image refinement (2026-12-04)"), so the whiteboard notes below no longer appear. Earlier: the hero aircraft (white, blue accents, rear propeller, WATFLIGHT livery) and all four gallery photographs look illustrative rather than documentary. Confirm provenance, that they show the real aircraft and team, and that anyone recognisable agreed to their use. Gallery 2 (`image 33`) has handwritten engineering notes baked into the artwork, legible in the source file: "Endurance > 4 hr", "MTOW < 25 kg", "Cruise η > 0.7", "H2 Storage: 700 bar", dimensions "3.2 m" and "1.1 m", and a "Next Steps" checklist. At the frame's 441px size they are too small to read, but they are unverified technical figures in the shipped file; swap the export if they should not ship. Alt texts describe only what is visible and never repeat those figures. The Home project image carries its own separate readout (see above).
 - **Call to action:** "Industry partners can support the continued development, testing and flight of our hydrogen-electric UAV program" (asserts ongoing development and flight testing).
 
 ### Layout decisions
@@ -393,10 +393,10 @@ Both photographs are crops of the owner's 3x export, JPEG quality 92, isolated c
 
 | File | Crop of the 3x export | Size | Slot |
 |---|---|---|---|
-| `sponsorship-hero-hangar-aircraft.jpg` | x=2254 y=670 w=1772 h=1244 | 1772x1244 | `SPONSORSHIP-HERO` (644x468 in the 1440 frame) |
-| `sponsorship-ways-wing-inspection.jpg` | x=2547 y=4097 w=1479 h=1526 | 1479x1526 | `SPONSORSHIP-WAYS` (546x562 in the 1440 frame) |
+| (removed) | x=2254 y=670 w=1772 h=1244 | 1772x1244 | `SPONSORSHIP-HERO` (644x468 in the 1440 frame) |
+| (removed) | x=2547 y=4097 w=1479 h=1526 | 1479x1526 | `SPONSORSHIP-WAYS` (546x562 in the 1440 frame) |
 
-Both are **AI-generated and illustrative, not evidence of real team activities, aircraft or achievements**: they are soft (upscaled source), the hero aircraft's fuselage lettering and the jacket logo in the second photograph are garbled, and their provenance is unverified. Their alt text says "Illustrative image of ...". Replace both with real photographs before launch. No logo was cropped from the screenshot: the partner logos are the approved local white-logo files from Home. No Figma URL remains anywhere.
+Both were replaced on 2026-12-04 by sharper illustrative candidates without lettering or logos (see "Image refinement (2026-12-04)"); the old files were removed in the 2026-12-07 release. Earlier: both were **AI-generated and illustrative, not evidence of real team activities, aircraft or achievements**: they are soft (upscaled source), the hero aircraft's fuselage lettering and the jacket logo in the second photograph are garbled, and their provenance is unverified. Their alt text says "Illustrative image of ...". Replace both with real photographs before launch. No logo was cropped from the screenshot: the partner logos are the approved local white-logo files from Home. No Figma URL remains anywhere.
 
 ### Icons and details not reproduced
 
@@ -479,7 +479,7 @@ The approved roster (23 organizations in the owner's order, each with its access
 ### Sections (semantic HTML, `components/sections/join/`, copy in `content/join.ts`)
 
 1. **Hero:** blue-dashed eyebrow "JOIN OUR TEAM", the page's one `h1` "JOIN THE TEAM.", two intro paragraphs, light "APPLY NOW →" (to `#how-to-apply`) and dark "LEARN MORE" (to `#subteams`), and the workshop photograph in four blue corner brackets drawn in CSS (the page's one blue frame; see "Second pass: less blue" below). Two columns (48% / 52%) from 1024px (photo 682x484 at 1440px, as in the export), stacked below.
-2. **Subteams:** eyebrow, `h2` "THREE SUBTEAMS. ONE SHARED MISSION.", a supporting paragraph at the right (from 1280px; stacked below), then a list of three `article`s (Mechanical, Electrical, Software): own photograph in a grey corner-bracket frame, a line icon, an `h3`, a description and a real `ul` of five bullets with a grey dash. Three equal columns 52px apart from 1280px, each separated by a 1px #2B2B2B vertical line centered in the gap; **below 1280px there are no separators**: from 768px each entry is a row (picture at the left, text at the right), on phones the picture sits over the text.
+2. **Subteams:** the blue accent dash and the `h2` "SUBTEAMS" (owner refinement, 2026-12-04: the frame's "THREE SUBTEAMS. ONE SHARED MISSION." and the separate "SUBTEAMS" label it repeated were replaced by one heading), a supporting paragraph at the right (from 1280px; stacked below), then a list of three `article`s (Mechanical, Electrical, Software): own photograph in a grey corner-bracket frame, a line icon, an `h3`, a description and a real `ul` of five bullets with a grey dash. Three equal columns 52px apart from 1280px, each separated by a 1px #2B2B2B vertical line centered in the gap; **below 1280px there are no separators**: from 768px each entry is a row (picture at the left, text at the right), on phones the picture sits over the text.
 3. **How to apply:** eyebrow "GET STARTED", `h2` "HOW TO APPLY.", one sentence, then a real **ordered list** of three steps (1 Prepare Your Resume, 2 Email Your Resume, 3 Wait to Hear From Us), each with a very light numeral, a line icon, a title and a description, thin grey arrows between the columns, and a light "EMAIL YOUR RESUME →" button. Three centered columns from 768px; below 768px a vertical process (numeral at the left, a thin grey line and chevron running down through the steps). The numerals, icons and arrows are `aria-hidden` (the list numbers its items and the titles name them).
 4. **Current Project call to action:** eyebrow "INTERESTED IN THE PROJECT?", `h2` "WANT TO LEARN MORE ABOUT WHAT YOU'D BE WORKING ON?" (balanced, three lines at 1440px), dark "EXPLORE THE CURRENT PROJECT →" (to `/projects`) and the aircraft photograph at the right with a fade into the background at its left edge (text never sits on the picture); the section has no line of its own at the bottom, so the shared footer's own top rule (one 1px #2B2B2B line) is the page's single boundary. Two columns (500 / 812) from 1024px, stacked below.
 
@@ -501,15 +501,15 @@ All strings are in `content/join.ts`. Transcribed as shown in the export (straig
 
 ### Assets and provenance (`public/images/join/`, slots in `content/assets.ts`)
 
-Crops of the owner's 3x export, cut with `sharp` (lossless extract, Lanczos3 downscale to about 2x display size, JPEG quality 86, mozjpeg, progressive). Each crop sits 80 to 100px **inside** the design's blue corner brackets and faint inner frame line, which are excluded and rebuilt as four decorative CSS corners (`JoinFramedPhoto`); no heading, copy, border, bracket, gridline or rule is in any crop (checked on a contact sheet of all five; the only lettering is the "WATFLIGHT" banner and aircraft lettering that is part of the artwork and garbled).
+**Historical:** these crops were replaced on 2026-12-04 and their files removed on 2026-12-07 (see "Image refinement (2026-12-04)"). Crops of the owner's 3x export, cut with `sharp` (lossless extract, Lanczos3 downscale to about 2x display size, JPEG quality 86, mozjpeg, progressive). Each crop sits 80 to 100px **inside** the design's blue corner brackets and faint inner frame line, which are excluded and rebuilt as four decorative CSS corners (`JoinFramedPhoto`); no heading, copy, border, bracket, gridline or rule is in any crop (checked on a contact sheet of all five; the only lettering is the "WATFLIGHT" banner and aircraft lettering that is part of the artwork and garbled).
 
 | File | Crop of the 3x export | Output | Size | Slot (display at 1440px) |
 |---|---|---|---|---|
-| `join-hero-workshop.jpg` | x=2245 y=746 w=1761 h=1250 | 1400x994 | 112,364 B | `JOIN-HERO` (682x484) |
-| `join-subteam-mechanical.jpg` | x=355 y=2984 w=927 h=556 | 840x504 | 48,187 B | `JOIN-SUBTEAM-1` (403x242) |
-| `join-subteam-electrical.jpg` | x=1715 y=2984 w=927 h=556 | 840x504 | 58,682 B | `JOIN-SUBTEAM-2` (403x242) |
-| `join-subteam-software.jpg` | x=3063 y=2984 w=927 h=556 | 840x504 | 40,613 B | `JOIN-SUBTEAM-3` (403x242) |
-| `join-cta-aircraft.jpg` | x=1700 y=6620 w=2420 h=860 | 1700x604 | 65,731 B | `JOIN-CTA` (812x288) |
+| (removed) | x=2245 y=746 w=1761 h=1250 | 1400x994 | 112,364 B | `JOIN-HERO` (682x484) |
+| (removed) | x=355 y=2984 w=927 h=556 | 840x504 | 48,187 B | `JOIN-SUBTEAM-1` (403x242) |
+| (removed) | x=1715 y=2984 w=927 h=556 | 840x504 | 58,682 B | `JOIN-SUBTEAM-2` (403x242) |
+| (removed) | x=3063 y=2984 w=927 h=556 | 840x504 | 40,613 B | `JOIN-SUBTEAM-3` (403x242) |
+| (removed) | x=1700 y=6620 w=2420 h=860 | 1700x604 | 65,731 B | `JOIN-CTA` (812x288) |
 
 They are **AI-generated and illustrative, not evidence of real team activities, aircraft or achievements**; they are soft (upscaled source), the hoodie and fuselage lettering is garbled, and their provenance is unverified. Alt texts start "Illustrative ...". **Confirm the images' origin and replace them with real photographs before launch.** All are `next/image` with the slot's intrinsic size and a `sizes` value per layout (the hero is `priority`); served as WebP of about 7 to 20 KB at 640 to 828px.
 
@@ -644,13 +644,13 @@ All strings are in `content/news.ts`, transcribed as shown (straight apostrophes
 
 ### Assets and provenance (`public/images/news/`, slots `NEWS-FEATURED`, `NEWS-UPDATE-1` and `NEWS-UPDATE-2` in `content/assets.ts`)
 
-Crops of the owner's 3x export (`sharp`: extract, Lanczos3 downscale to about 2x display size, JPEG quality 86, mozjpeg, progressive). The export draws every picture with a 1px grey outline (about 10px thick at 3x) and, inside the pictures, faint corner marks; the featured picture also has four **baked-in corner brackets** (about 46 to 50px inside its edges, arms up to about 120px) and an **overlay line** through its middle. All of that is interface decoration and is rebuilt in CSS, so every crop is taken inside it. **The three crops are unchanged from the first pass** (not recropped):
+**Historical:** these crops were replaced on 2026-12-04 and their files removed on 2026-12-07 (see "Image refinement (2026-12-04)"). Crops of the owner's 3x export (`sharp`: extract, Lanczos3 downscale to about 2x display size, JPEG quality 86, mozjpeg, progressive). The export draws every picture with a 1px grey outline (about 10px thick at 3x) and, inside the pictures, faint corner marks; the featured picture also has four **baked-in corner brackets** (about 46 to 50px inside its edges, arms up to about 120px) and an **overlay line** through its middle. All of that is interface decoration and is rebuilt in CSS, so every crop is taken inside it. **The three crops are unchanged from the first pass** (not recropped):
 
 | File | Crop of the 3x export | Output | Size | Slot (display at 1440px) |
 |---|---|---|---|---|
-| `news-featured-aircraft.jpg` | x=2102 y=522 w=1887 h=1648 | 1400x1223 | 119,147 B | `NEWS-FEATURED` (682x596 in the listing; cropped to 16:9 at 1040x585 in the article's lead figure at 1440px) |
-| `news-update-prototype.jpg` | x=359 y=3305 w=1554 h=841 | 1200x649 | 69,026 B | `NEWS-UPDATE-1` (594x321; 1040x585 in the article's lead figure) |
-| `news-update-power-distribution.jpg` | x=2329 y=3305 w=1554 h=841 | 1200x649 | 91,698 B | `NEWS-UPDATE-2` (594x321; 1040x585 in the article's lead figure) |
+| (removed) | x=2102 y=522 w=1887 h=1648 | 1400x1223 | 119,147 B | `NEWS-FEATURED` (682x596 in the listing; cropped to 16:9 at 1040x585 in the article's lead figure at 1440px) |
+| (removed) | x=359 y=3305 w=1554 h=841 | 1200x649 | 69,026 B | `NEWS-UPDATE-1` (594x321; 1040x585 in the article's lead figure) |
+| (removed) | x=2329 y=3305 w=1554 h=841 | 1200x649 | 91,698 B | `NEWS-UPDATE-2` (594x321; 1040x585 in the article's lead figure) |
 
 - **Removed in this revision:** `news-update-leadership.jpg` (crop x=359 y=5186) and `news-update-showcase.jpg` (crop x=2329 y=5186), the slots `NEWS-UPDATE-3` and `NEWS-UPDATE-4`, their story entries and alt texts. Also removed as unused: the "Article coming soon" note component (`news-story-note.tsx`), the `href` and `comingSoon` fields (every story now has a `slug` and its path is `newsHref(story)`). Checked: no reference to any of them remains in `app`, `components`, `content` or `public`, and the production build lists exactly the three article paths.
 - **Insets:** the featured crop starts 70px (left and right), 105px (top) and 115px (bottom) inside the picture's content edge, which clears all four brackets and a short stub near the top-left; each card crop is at least 48px inside the picture's content edge (clearing its outline and its faint inner corner marks), centered, at the card's 1.85:1 ratio. This makes the pictures a tighter framing than the export's (the featured one loses about 7% of its width and 12% of its height, so the propeller's left blade is slightly trimmed) and the featured picture 596px tall instead of 626px.
@@ -707,7 +707,7 @@ No design or content was changed to fix any of these.
 - AI-generated or illustrative imagery must be approved or replaced: About hero, Join hero / subteam / CTA crops, the three News pictures, Sponsorship's two photographs, and the Home and Projects project pictures and gallery (see each page's provenance register).
 - Faculty advisors are placeholders: the section renders nothing until real advisors are supplied.
 - Sample News articles: `newsSampleMode` in `content/news.ts` keeps `noindex, nofollow`, the SAMPLE ARTICLE label and the notice; set it to false and replace the sample bodies and pictures (see "Robots: noindex, nofollow, and how to remove it").
-- Unverified technical specs and claims on Home and Projects, including the figures baked into the Home project picture.
+- Unverified technical specs and claims on Home and Projects.
 
 **2. Needs team verification**
 
@@ -814,3 +814,37 @@ An audit of the live site (forms, every link, responsive widths down to 320px an
 - **Link purpose:** the About "Learn more" and Join "LEARN MORE" links keep their visible copy and add visually hidden text ("about joining the team", "about the subteams").
 
 Left as it is: `www.watflight.com` serves the site directly. Redirect it to `watflight.com` in the Vercel project's domain settings (the canonical URLs already point to the apex).
+
+## Image refinement (2026-12-04)
+
+The owner supplied seven illustrative candidates (`~/Downloads/watflight-image-candidates.zip`, PNG). Each was checked at native resolution (landing gear, struts, propellers, hands, tools, keyboards, screens, whiteboard, background equipment): none has a visible distortion, an implausible part or readable generated text, so all seven are used. They are **illustrative, not photographs of the team or of a WATFlight aircraft**; every alt text starts "Illustrative image of". Each is cropped to the frames it fills (never upscaled) and saved as JPEG q88; exact crops are in `content/assets.ts`.
+
+| Slot | New file | Size | Replaces |
+| --- | --- | --- | --- |
+| `HOME-PROJECT` | `home/home-project-aircraft-hangar.jpg` | 1672x836 | 692x290 Figma screenshot with unverified spec figures |
+| `PROJ-GALLERY-1` | `projects/gallery-airframe-workbench.jpg` | 1672x713 | 1672x941 Figma export |
+| `PROJ-GALLERY-2` | `projects/gallery-systems-whiteboard-sketch.jpg` | 1672x713 | 1672x941 Figma export with handwritten figures |
+| `PROJ-GALLERY-3` | `projects/gallery-software-workstation.jpg` | 1141x941 | 666x572 Figma screenshot |
+| `PROJ-GALLERY-4` | `projects/gallery-runway-aircraft.jpg` | 1133x941 | 682x566 Figma screenshot |
+| `SPONSORSHIP-HERO` | `sponsorship/sponsorship-hero-silver-aircraft.jpg` | 1409x1024 | soft crop with garbled lettering |
+| `SPONSORSHIP-WAYS` | `sponsorship/sponsorship-ways-wing-check.jpg` | 1199x1234 | soft crop with a garbled logo |
+
+Frame sizes are unchanged at every width (checked at 1920, 1440, 1280, 1024, 768, 390, 375 and 320px); only `sizes` (now matching the real frame widths) and the object positions changed. No picture is enlarged on a standard screen; on a 2x screen only the Home project picture is (1.11x at 1024px, up to about 1.4x near 1279px, where the frame is full width).
+
+**The four "Hydrogen-Electric System" renders (`PROJ-COMP-1` to `-4`) are unchanged.** Figma's original image fills for `image 28` to `image 31` (`344:812`, `344:815`, `344:818`, `344:821`) are byte-identical to the repo files (114x44, 116x48, 112x45, 128x48), git history has no other version and no larger source was found locally. Sharp versions need the original renders at least 4x their display width (about 650 to 730px wide, transparent PNG), from whoever made them.
+
+**Second pack (same day, `~/Downloads/watflight-remaining-image-candidates.zip`, nine PNGs for About, Join and News).** Checked the same way. Seven are used; two are rejected:
+
+| Slot | New file | Size | Note |
+| --- | --- | --- | --- |
+| `ABOUT-HERO` | `about/about-hero-workbench-aircraft.jpg` | 1629x887 | crop of 1774x887 to the 1.836:1 frame |
+| `JOIN-HERO` | `join/join-hero-wing-build.jpg` | 1484x1054 | crop to the 1.408:1 frame |
+| `JOIN-SUBTEAM-1` to `-3` | `join/join-subteam-mechanical-wing-ribs.jpg`, `-electrical-power-board.jpg`, `-software-workstation.jpg` | 1619x971 each | already 5:3; full width kept for the 727px frame on a 767px screen |
+| `NEWS-FEATURED` | `news/news-featured-test-stand.jpg` | 1672x941 | full 16:9 for the article; the 1.145:1 card cover-crops the centre, so its `sizes` asks for about 1.55x the card width |
+| `NEWS-UPDATE-2` | `news/news-update-power-board.jpg` | 1672x941 | full 16:9; the 1.85:1 card trims about 37px of height |
+
+Rejected: `join-cta-aircraft.png` (a pure side profile with main-gear legs splayed fore and aft and a wing seen in plan view: impossible geometry) and `news-update-prototype.png` (the pusher propeller sits in line with the tail boom and a strut, which it would strike). `JOIN-CTA` and `NEWS-UPDATE-1` keep their old crops. News article text, URLs, the SAMPLE ARTICLE labels, the "Sample illustration" captions and `noindex` are unchanged. Revised replacements for both passed the same check later that day and are used: `join/join-cta-wing-detail.jpg` (2098x745, a close wing-root and fuselage view with no landing gear; crop of 2098x749 to the 2.816:1 frame) for `JOIN-CTA`, and `news/news-update-prototype-unfinished.jpg` (1672x941, an unfinished airframe with no propeller) for `NEWS-UPDATE-1`.
+
+**Release (2026-12-07).** The owner approved the pictures for release without visible "Illustrative image" labels: that wording stays in alt text only (News keeps its visible "Sample illustration" captions). The 16 files these pictures replaced (one on Home, one on About, four on Projects, two on Sponsorship, five on Join, three on News) were removed from `public/images/` in the same release. The tables above keep their Figma layers, crops and sizes; commit `e4a60ef` is the last one that contains the files.
+
+**Still blurry or flawed:** the four `PROJ-COMP-*` renders (tiny originals, unchanged on purpose); the Home hero (1672x941, enlarged 1.72x on 2x screens; a 2880x1620 16:9 source would be sharp at its 1440x810 maximum) and the Home Earth horizon (1983x793, already enlarged 1.29x on standard 2560px screens and short of 2x from 1280px up; a 2.5:1 source of about 3840x1540 would cover 2x screens to 1920px and the tall phone crop).

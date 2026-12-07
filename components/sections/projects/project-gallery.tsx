@@ -18,8 +18,8 @@ const layout = [
  * it, and the mosaic 27px below that. Desktop mosaic from 1280px: two stacked pictures on the left
  * (440x158 over 441x188, 11px apart), then 428x353 and 425x353, with 16px and 8px between the columns.
  * The columns are fractions of 441:16:428:8:425, so the mosaic scales with the page and the frame's
- * 1318px (6px wider than the page content) is exact at 1440px. Each picture keeps the crop the frame
- * gives it (`imageClassName`).
+ * 1318px (6px wider than the page content) is exact at 1440px. Each file is cropped to its frame;
+ * `imageClassName` positions picture 1, whose frame changes ratio on tablets.
  *
  * Tablet (768 to 1279px): two even columns, the wide pair first with a shared ratio, then the tall pair.
  * Phone: one column, each picture at its own frame ratio. The rails draw over the pictures.
@@ -42,7 +42,7 @@ export function ProjectGallery() {
               <MediaFrame
                 slot={image.slot}
                 alt={image.alt}
-                sizes="(min-width: 1440px) 441px, (min-width: 1280px) 33vw, (min-width: 768px) 46vw, 100vw"
+                sizes="(min-width: 1440px) 441px, (min-width: 1280px) 31vw, (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"
                 fluid
                 className="h-full w-full"
                 imageClassName={image.imageClassName}

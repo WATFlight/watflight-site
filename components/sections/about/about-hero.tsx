@@ -46,7 +46,7 @@ export function AboutHero() {
           <MediaFrame
             slot="ABOUT-HERO"
             alt={aboutHero.imageAlt}
-            sizes="(min-width: 1440px) 729px, (min-width: 1280px) 51vw, 100vw"
+            sizes="(min-width: 1440px) 729px, (min-width: 1280px) 51vw, (min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
             priority
             scan
             className="w-full"

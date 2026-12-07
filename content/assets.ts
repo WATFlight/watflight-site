@@ -31,8 +31,8 @@ export const assetSlots = {
   "HOME-PROJECT": slot(
     760,
     332,
-    "/images/home/hydrogen-electric-uav-program.png",
-    "Layer 'Screenshot 2026-10-28 at 9.25.59 PM 1'. ENABLED by the owner. The raster has spec numbers baked into the artwork (wingspan 2.8 m, payload 2.0 kg, cruise speed 25 m/s) that no approved text supports; they are unverified and need team confirmation.",
+    "/images/home/home-project-aircraft-hangar.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack, 2026-12-04): not a photograph of the team or of a WATFlight aircraft, and not project documentation. home-project-aircraft.png (1672x941), crop x=0 y=60 w=1672 h=836 (the frame is 2.29:1, 2.0:1 at 1280px), JPEG q88. Shown with object-position 50% 47% so the tail and the nose wheel stay in every frame. Replaces the soft 692x290 Figma screenshot (with its unverified baked-in spec figures).",
   ),
   "HOME-PROGRESS": slot(
     2172,
@@ -52,8 +52,8 @@ export const assetSlots = {
   "ABOUT-HERO": slot(
     729,
     397,
-    "/images/about/about-hero-workshop-team.png",
-    "Layer 'Rectangle 39' (image fill, 1823x863 source). Figma crops it with object-fit: cover, centered, into 729x397; the left-to-black gradient (black to transparent at 71.154%) is applied in CSS. Provenance unverified: the picture looks illustrative, confirm it is an approved team photo.",
+    "/images/about/about-hero-workbench-aircraft.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack 2, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. about-hero-workshop.png (1774x887), crop x=145 y=0 w=1629 h=887 (1.836:1, the frame's ratio; the dark left side goes, the subject at the right stays), JPEG q88. The left-to-black gradient (black to transparent at 71.154%) is applied in CSS. Replaces the Figma 'Rectangle 39' picture with a garbled shirt logo.",
   ),
 
   // Current Project 333:496
@@ -120,26 +120,26 @@ export const assetSlots = {
   "PROJ-GALLERY-1": slot(
     440,
     158,
-    "/images/projects/gallery-airframe-assembly.png",
-    "Layer 'image 32' (1672x941 PNG). Frame crop: centered object-fit: cover (offset -28.48% against 28.35% centered).",
+    "/images/projects/gallery-airframe-workbench.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack, 2026-12-04): not a photograph of the team or of a WATFlight aircraft, and not project documentation. projects-gallery-airframe.png (1672x941), crop x=0 y=100 w=1672 h=713 (2.35:1, the tablet frame), JPEG q88. The 2.79:1 desktop and phone frames show it at object-position 50% 4%, which keeps the fin tip and the nose cone.",
   ),
   "PROJ-GALLERY-2": slot(
     441,
     188,
-    "/images/projects/gallery-systems-whiteboard.png",
-    "Layer 'image 33' (1672x941 PNG). Frame crop: object-position 50% 19.8% (top offset -6.35% of the frame). The whiteboard carries handwritten figures that are unverified, see docs/rebuild-notes.md.",
+    "/images/projects/gallery-systems-whiteboard-sketch.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack, 2026-12-04): not a photograph of the team or of a WATFlight aircraft, and not project documentation. projects-gallery-systems.png (1672x941), crop x=0 y=30 w=1672 h=713 (2.35:1, the frame's own ratio), JPEG q88. The whiteboard holds only sketches and empty boxes: no text or figures.",
   ),
   "PROJ-GALLERY-3": slot(
     428,
     353,
-    "/images/projects/gallery-flight-software-monitors.png",
-    "Layer 'Screenshot 2026-10-30 at 9.38.14 PM 1' (666x572 PNG). Frame crop: bottom-aligned (object-position 50% 100%, top offset -4%).",
+    "/images/projects/gallery-software-workstation.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack, 2026-12-04): not a photograph of the team or of a WATFlight aircraft, and not project documentation. projects-gallery-software.png (1672x941), crop x=30 y=0 w=1141 h=941 (1.21:1, the frame's own ratio), JPEG q88. The screens show placeholder interface bars, no readable text.",
   ),
   "PROJ-GALLERY-4": slot(
     425,
     353,
-    "/images/projects/gallery-runway-flight.png",
-    "Layer 'Screenshot 2026-10-30 at 9.39.10 PM 1' (682x566 PNG). Frame crop: centered object-fit: cover.",
+    "/images/projects/gallery-runway-aircraft.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack, 2026-12-04): not a photograph of the team or of a WATFlight aircraft, and not project documentation. projects-gallery-runway.png (1672x941), crop x=300 y=0 w=1133 h=941 (1.2:1, the frame's own ratio; the wing tips run past the edges), JPEG q88.",
   ),
 
   // Sponsorship 340:771. The frame's body is one flattened, AI-generated raster ('image 34'), so these
@@ -148,70 +148,68 @@ export const assetSlots = {
   "SPONSORSHIP-HERO": slot(
     644,
     468,
-    "/images/sponsorship/sponsorship-hero-hangar-aircraft.jpg",
-    "Crop x=2254 y=670 w=1772 h=1244 of the 3x export (80px inside the design's blue corner brackets and faint inner frame, which are interface elements and are excluded); saved as JPEG q92. The slot is the bracket rectangle, 644x468 in the 1440px frame; the crop is slightly tighter. AI-generated: soft (the export upscales a lower-resolution raster) and the fuselage lettering is garbled.",
+    "/images/sponsorship/sponsorship-hero-silver-aircraft.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack, 2026-12-04): not a photograph of the team or of a WATFlight aircraft, and not project documentation. sponsorship-hero-aircraft.png (1536x1024), crop x=100 y=0 w=1409 h=1024 (1.376:1, the bracket rectangle's ratio, 644x468 in the 1440px frame), JPEG q88. Replaces the soft crop of the frame export with garbled fuselage lettering.",
   ),
   "SPONSORSHIP-WAYS": slot(
     546,
     562,
-    "/images/sponsorship/sponsorship-ways-wing-inspection.jpg",
-    "Crop x=2547 y=4097 w=1479 h=1526 of the 3x export (80px inside the design's blue corner brackets and a faint blue inner frame line, excluded); saved as JPEG q92. The slot is the bracket rectangle, 546x562 in the 1440px frame. AI-generated and soft; the logo on the jacket is garbled.",
+    "/images/sponsorship/sponsorship-ways-wing-check.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack, 2026-12-04): not a photograph of the team or of a WATFlight aircraft, and not project documentation. sponsorship-wing-inspection.png (1199x1312), crop x=0 y=30 w=1199 h=1234 (0.97:1, the bracket rectangle's ratio, 546x562 in the 1440px frame), JPEG q88. Replaces the soft crop with a garbled jacket logo.",
   ),
-  // Join the Team 344:1128. The frame is the owner's 3x PNG export (4320x8544), a flattened, AI-generated
-  // design reference, so these five are CROPS of it (inside the design's blue frames and gridlines, which
-  // are excluded and rebuilt in CSS), downscaled to about 2x their display size and saved as JPEG q86.
-  // All are illustrative and their provenance is unverified (docs/rebuild-notes.md, "Join the Team page").
+  // Join the Team 344:1128. All five pictures are owner-supplied illustrative candidates (2026-12-04), cropped to
+  // the frames the design draws (its blue frames and gridlines are rebuilt in CSS). All are illustrative
+  // (docs/rebuild-notes.md, "Join the Team page").
   "JOIN-HERO": slot(
     1400,
     994,
-    "/images/join/join-hero-workshop.jpg",
-    "Crop x=2245 y=746 w=1761 h=1250 of the 3x export (100px inside the design's blue frame), resized to 1400x994, JPEG q86. Soft (the export upscales a lower-resolution raster); the hoodie lettering is garbled.",
+    "/images/join/join-hero-wing-build.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack 2, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. join-hero-workshop.png (1484x1060), crop x=0 y=3 w=1484 h=1054 (1.408:1, the frame's ratio), JPEG q88. Replaces the soft crop with garbled hoodie lettering.",
   ),
   "JOIN-SUBTEAM-1": slot(
     840,
     504,
-    "/images/join/join-subteam-mechanical.jpg",
-    "Crop x=355 y=2984 w=927 h=556 of the 3x export (80px inside the design's blue frame), resized to 840x504, JPEG q86.",
+    "/images/join/join-subteam-mechanical-wing-ribs.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack 2, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. join-subteam-mechanical.png (1619x971, already the frame's 5:3), full frame, JPEG q88. The frame is 727px wide on a 767px screen, so the full width is kept for 2x screens. Replaces the soft, unidentifiable carbon object.",
   ),
   "JOIN-SUBTEAM-2": slot(
     840,
     504,
-    "/images/join/join-subteam-electrical.jpg",
-    "Crop x=1715 y=2984 w=927 h=556 of the 3x export (80px inside the design's blue frame), resized to 840x504, JPEG q86.",
+    "/images/join/join-subteam-electrical-power-board.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack 2, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. join-subteam-electrical.png (1619x971, 5:3), full frame, JPEG q88. Replaces the soft wiring close-up.",
   ),
   "JOIN-SUBTEAM-3": slot(
     840,
     504,
-    "/images/join/join-subteam-software.jpg",
-    "Crop x=3063 y=2984 w=927 h=556 of the 3x export (80px inside the design's blue frame), resized to 840x504, JPEG q86.",
+    "/images/join/join-subteam-software-workstation.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack 2, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. join-subteam-software.png (1619x971, 5:3), full frame, JPEG q88. The screens show coloured blocks and a path, no text. Replaces the soft picture with an implausible X-shaped aircraft and garbled code.",
   ),
   "JOIN-CTA": slot(
     1700,
     604,
-    "/images/join/join-cta-aircraft.jpg",
-    "Crop x=1700 y=6620 w=2420 h=860 of the 3x export (clear of the heading, the right rail and the rules below), resized to 1700x604, JPEG q86. The aircraft's lettering is garbled and its right wing runs past the crop.",
+    "/images/join/join-cta-wing-detail.jpg",
+    "ILLUSTRATIVE (owner-supplied revised candidate, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. join-cta-wing-detail.png (2098x749), crop x=0 y=2 w=2098 h=745 (2.816:1, the frame's ratio), JPEG q88: a close wing-root and fuselage view with no landing gear. Replaces the soft crop of the frame export with garbled fuselage lettering; an earlier candidate was rejected for impossible gear geometry.",
   ),
-  // News & Blog 344:1129. The frame is the owner's 3x PNG export (4320x7806), a flattened, AI-generated design
-  // reference, so these three are CROPS of it, taken inside the design's outlines, corner brackets and (for the
-  // featured picture) its overlay gridline, which are rebuilt in CSS. All are illustrative and their provenance
-  // is unverified (docs/rebuild-notes.md, "News & Blog page").
+  // News & Blog 344:1129. All three pictures are owner-supplied illustrative candidates (2026-12-04). They are
+  // illustrative, not records of the stories (docs/rebuild-notes.md, "News & Blog page"). The slot sizes stay the
+  // frames' ratios: the files are 16:9 and are cover-cropped into the cards.
   "NEWS-FEATURED": slot(
     1400,
     1223,
-    "/images/news/news-featured-aircraft.jpg",
-    "Crop x=2102 y=522 w=1887 h=1648 of the 3x export (70px to 105px inside the design's frame outline, which also puts the four baked-in corner brackets outside the crop), resized to 1400x1223, JPEG q86. The export has a faint white overlay line (about 7% opacity, 5 to 10px wide at 3x) across the picture at x=3065 to 3074; it was subtracted from those ten columns (p = (p - 255a) / (1 - a), a = 0.016 to 0.071 per column, measured against the neighbouring columns) so the crop has no line, and no other pixel was changed. Soft (the export upscales a lower-resolution raster).",
+    "/images/news/news-featured-test-stand.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack 2, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. news-featured-simulation.png (1672x941), full frame, JPEG q88: the 16:9 article figure shows all of it and the 1.145:1 featured card shows the centred 1077px (the whole fuselage and tail). Because the card cover-crops by height, its `sizes` asks for about 1.55x the card width. Replaces the earlier crop of the frame export, which was: crop x=2102 y=522 w=1887 h=1648 of the 3x export (70px to 105px inside the design's frame outline, which also puts the four baked-in corner brackets outside the crop), resized to 1400x1223, JPEG q86. The export has a faint white overlay line (about 7% opacity, 5 to 10px wide at 3x) across the picture at x=3065 to 3074; it was subtracted from those ten columns (p = (p - 255a) / (1 - a), a = 0.016 to 0.071 per column, measured against the neighbouring columns) so the crop has no line, and no other pixel was changed. Soft (the export upscales a lower-resolution raster).",
   ),
   "NEWS-UPDATE-1": slot(
     1200,
     649,
-    "/images/news/news-update-prototype.jpg",
-    "Crop x=359 y=3305 w=1554 h=841 of the 3x export (at least 48px inside the picture's outline and its faint inner corner marks), resized to 1200x649, JPEG q86.",
+    "/images/news/news-update-prototype-unfinished.jpg",
+    "ILLUSTRATIVE (owner-supplied revised candidate, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. news-update-prototype-unfinished.png (1672x941), full frame, JPEG q88: an unfinished airframe with no propeller. The 16:9 article figure shows all of it and the 1.85:1 card trims about 37px of height. Replaces the soft crop of the frame export; an earlier candidate was rejected because its propeller would strike the tail boom.",
   ),
   "NEWS-UPDATE-2": slot(
     1200,
     649,
-    "/images/news/news-update-power-distribution.jpg",
-    "Crop x=2329 y=3305 w=1554 h=841 of the 3x export (at least 48px inside the picture's outline), resized to 1200x649, JPEG q86.",
+    "/images/news/news-update-power-board.jpg",
+    "ILLUSTRATIVE (owner-supplied candidate pack 2, 2026-12-04): not a photograph of team members, of a WATFlight aircraft or of completed work. news-update-power-distribution.png (1672x941), full frame, JPEG q88: the 16:9 article figure shows all of it and the 1.85:1 card trims about 37px of height. No readable markings. Replaces the soft close-up.",
   ),
 } satisfies Record<string, AssetSlot>;
 

@@ -54,7 +54,7 @@ export function SponsorshipWays() {
           <FramedPhoto
             slot="SPONSORSHIP-WAYS"
             alt={sponsorshipWays.imageAlt}
-            sizes="(min-width: 1440px) 546px, (min-width: 1024px) 42vw, (min-width: 768px) 560px, 100vw"
+            sizes="(min-width: 1440px) 546px, (min-width: 1024px) 38vw, (min-width: 768px) 560px, calc(100vw - 40px)"
             className="md:max-w-[560px] lg:max-w-none lg:self-start"
           />
         </div>

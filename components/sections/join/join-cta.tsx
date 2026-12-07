@@ -41,7 +41,7 @@ export function JoinCta() {
           <MediaFrame
             slot={joinProjectCta.image.slot}
             alt={joinProjectCta.image.alt}
-            sizes="(min-width: 1440px) 812px, (min-width: 1024px) 62vw, 100vw"
+            sizes="(min-width: 1440px) 812px, (min-width: 1024px) 56vw, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
             className="w-full"
           />
           {/* Fades the picture's left edge into the page background. */}

@@ -17,7 +17,7 @@ export const sponsorshipHero = {
   // the page's own inquiry form (an assumption recorded in the notes).
   action: { label: "Become a partner", href: "#contact" },
   imageAlt:
-    "Illustrative image of a white unmanned aircraft with a dark nose parked in a dim, reflective hangar.",
+    "Illustrative image of a silver, riveted high-wing unmanned aircraft with a carbon-fiber nose, parked in a dim hangar.",
 };
 
 /** Decorative line icons drawn for this page (components/sections/sponsorship/sponsorship-icon.tsx). */
@@ -74,7 +74,7 @@ export const sponsorshipWays = {
     },
   ] satisfies readonly { icon: SponsorshipIconName; title: string; description: string }[],
   imageAlt:
-    "Illustrative image of two people in dark jackets working at a workshop bench beside a long, dark aircraft wing.",
+    "Illustrative image of hands checking a carbon-fiber wing with a metal straightedge and a flashlight.",
 };
 
 export const sponsorshipPartners = {

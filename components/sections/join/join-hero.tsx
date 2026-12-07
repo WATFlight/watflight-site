@@ -50,7 +50,7 @@ export function JoinHero() {
         <JoinFramedPhoto
           slot={joinHero.image.slot}
           alt={joinHero.image.alt}
-          sizes="(min-width: 1440px) 682px, (min-width: 1024px) 52vw, 100vw"
+          sizes="(min-width: 1440px) 682px, (min-width: 1024px) 47vw, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
           priority
         />
       </PageContainer>

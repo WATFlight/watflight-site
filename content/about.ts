@@ -17,10 +17,9 @@ export const aboutHero = {
   // aircraft systems." Corrected to "designing" and "unmanned" (owner-approved).
   intro:
     "WATFlight is a student-led engineering design team at the University of Waterloo designing, simulating, building, and flight-testing sustainable and autonomous unmanned aircraft systems.",
-  // Describes only what is visible. The photo's provenance (real team photo or illustration) is
-  // unverified, so the text does not claim the people are team members.
+  // The picture is illustrative (see `ABOUT-HERO` in content/assets.ts), and the alt text says so.
   imageAlt:
-    "People in black WATFlight shirts and hoodies work together on an aircraft airframe at a workshop bench, with a WATFlight banner on the wall behind them.",
+    "Illustrative image of a small carbon-fiber aircraft with an open avionics bay on a workbench, a hand adjusting its nose with a screwdriver beside electronics test equipment.",
 };
 
 export type JourneyStage = {

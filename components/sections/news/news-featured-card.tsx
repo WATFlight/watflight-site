@@ -35,7 +35,9 @@ export function NewsFeaturedCard() {
         slides={mediaSlides}
         width={first.width}
         height={first.height}
-        sizes="(min-width: 1440px) 657px, (min-width: 1024px) 48vw, (min-width: 768px) calc(100vw - 114px), calc(100vw - 82px)"
+        // The 16:9 picture is cover-cropped by height into this 1.145:1 frame, so it renders about 1.55x as wide
+        // as the frame: these are those rendered widths, not the frame's.
+        sizes="(min-width: 1440px) 1020px, (min-width: 1024px) 75vw, (min-width: 768px) calc(155vw - 177px), calc(155vw - 127px)"
         priority
       />
 

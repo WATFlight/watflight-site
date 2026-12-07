@@ -95,7 +95,7 @@ const featuredStory: NewsStory = {
     "An overview of WATFlight’s latest simulation milestone and what it means for the next stage of aircraft development.",
   image: {
     slot: "NEWS-FEATURED",
-    alt: "Illustrative image of a single-propeller aircraft parked in a dim hangar, with a banner on the wall behind it.",
+    alt: "Illustrative image of a white unmanned aircraft mounted on a test stand in a lab, in front of a screen showing a cloudy sky.",
   },
   blocks: [
     { type: "h2", text: "Why this question matters" },
@@ -156,7 +156,7 @@ const recentStories: NewsStory[] = [
     summary: "Tooling and composite manufacturing completed for the 6.4m wingspan fuselage pod.",
     image: {
       slot: "NEWS-UPDATE-1",
-      alt: "Illustrative image of a long pale aircraft wing resting on tripod stands in a workshop.",
+      alt: "Illustrative image of an unfinished aircraft airframe on a workbench, with an open avionics hatch, exposed internal frames and hand tools beside it.",
     },
     blocks: [
       { type: "h2", text: "From concept to prototype" },
@@ -211,7 +211,7 @@ const recentStories: NewsStory[] = [
     summary: "Integrating high-efficiency dual-bus power distribution for onboard avionics and payload telemetry.",
     image: {
       slot: "NEWS-UPDATE-2",
-      alt: "Illustrative close-up of battery modules and colored wiring inside an equipment bay.",
+      alt: "Illustrative close-up of a power-distribution circuit board with fuses and wiring inside an aircraft equipment bay.",
     },
     blocks: [
       { type: "h2", text: "Defining the system needs" },

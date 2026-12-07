@@ -10,8 +10,7 @@ import { FrameBrackets } from "@/components/ui/frame-brackets";
 /**
  * "what we are building" (Home frame): a 760:533 split at 1280px and up, a 760x332 image with a
  * #2B2B2B border beside a #0F0F0F card with a 19px gap, then the development-progress row.
- * The image carries baked-in spec figures that are not verified, see `HOME-PROJECT` in
- * content/assets.ts and docs/rebuild-notes.md.
+ * The image is illustrative, not a photograph of the team's aircraft (`HOME-PROJECT` in content/assets.ts).
  */
 export function HomeProject() {
   return (
@@ -23,12 +22,12 @@ export function HomeProject() {
             <MediaFrame
               slot="HOME-PROJECT"
               alt={project.imageAlt}
-              sizes="(min-width: 1440px) 760px, (min-width: 1280px) 57vw, 100vw"
+              sizes="(min-width: 1440px) 760px, (min-width: 1280px) 52vw, (min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
               bordered
               fluid
               className="h-full w-full"
-              // Figma anchors the image to the frame's top-left and crops about 4% off the right.
-              imageClassName="object-left"
+              // Keeps the tail and the nose wheel in the 2.29:1 frame and the taller 2.0:1 one at 1280px.
+              imageClassName="object-[50%_47%]"
             />
             <FrameBrackets />
           </div>

@@ -1,13 +1,13 @@
 import { PageContainer } from "@/components/ui/page-container";
 import { cn } from "@/lib/cn";
-import { JoinEyebrow } from "@/components/sections/join/join-eyebrow";
 import { JoinFramedPhoto } from "@/components/sections/join/join-framed-photo";
 import { SubteamGlyph } from "@/components/sections/join/join-icons";
 import { cardTitleClass, sectionTitleClass } from "@/components/sections/join/styles";
 import { joinSubteams } from "@/content/join";
 
 /**
- * Subteams (frame 344:1128, 1440px reference): the eyebrow and title at the left of one row and a short
+ * Subteams (frame 344:1128, 1440px reference): the blue accent dash and the "SUBTEAMS" heading at the left
+ * of one row (owner refinement: the label that repeated "SUBTEAMS" is gone, the dash keeps its place) and a short
  * paragraph at the right (from 1280px; stacked below), then three entries. Each entry is an `article`
  * in a list: its own picture in a grey corner-bracket frame (5:3), a line icon, an `h3`, a description and a bulleted
  * `ul`. From 1280px the entries are three equal columns 52px apart with a 1px #2B2B2B separator centered in
@@ -24,7 +24,10 @@ export function JoinSubteams() {
       <PageContainer className="py-14 md:py-20 xl:pt-[68px] xl:pb-[43px]">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between xl:gap-12">
           <div>
-            <JoinEyebrow>{joinSubteams.eyebrow}</JoinEyebrow>
+            {/* The eyebrow's 16px line with only its dash, so the heading keeps its distance from the dash. */}
+            <div aria-hidden="true" className="flex h-4 items-center">
+              <span data-reveal="rule" className="block h-0.5 w-8 bg-blue" />
+            </div>
             <h2 id="join-subteams-heading" data-reveal="" className={cn(sectionTitleClass, "mt-4 text-ink")}>
               {joinSubteams.title}
             </h2>
@@ -50,7 +53,7 @@ export function JoinSubteams() {
                 <JoinFramedPhoto
                   slot={team.image.slot}
                   alt={team.image.alt}
-                  sizes="(min-width: 1440px) 403px, (min-width: 1280px) 350px, (min-width: 768px) 42vw, 100vw"
+                  sizes="(min-width: 1440px) 403px, (min-width: 1280px) 350px, (min-width: 768px) 40vw, calc(100vw - 40px)"
                   frame="sm"
                   tone="neutral"
                 />

@@ -42,9 +42,9 @@ export const project = {
   cardBody:
     "We are developing a hydrogen-electric unmanned aerial vehicle designed for long-endurance, low-emission flight through autonomous operation.",
   action: { label: "Learn more about the project", href: "/projects", variant: "light" } satisfies HomeAction,
-  // The artwork also carries a baked-in spec readout (wingspan, payload, cruise speed). Those
-  // figures are unverified (see content/assets.ts), so the alt text does not repeat them.
-  imageAlt: "The Hydrogen-Electric UAV Program aircraft, shown with technical line drawings.",
+  // The picture is illustrative (see `HOME-PROJECT` in content/assets.ts), and the alt text says so.
+  imageAlt:
+    "Illustrative image of a white high-wing unmanned aircraft with a carbon-fiber nose and a two-blade propeller, parked in a dark hangar.",
 };
 
 export type ProgressStage = {

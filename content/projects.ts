@@ -210,8 +210,9 @@ export type GalleryImage = {
 
 /**
  * "Inside the project" mosaic, in the frame's order: the two stacked pictures on the left, then the
- * two tall ones. Crops (computed from the frame's image offsets): picture 2 starts 19.8% down its
- * overflow, picture 3 is bottom-aligned (its frame crops 4% off the top), pictures 1 and 4 are centered.
+ * two tall ones. All four are illustrative (see `PROJ-GALLERY-*` in content/assets.ts) and each file is
+ * already cropped to its frame; only picture 1 needs a position, because its frame is 2.35:1 on tablets
+ * and 2.79:1 elsewhere.
  */
 export const projectGallery = {
   title: "inside the project",
@@ -219,22 +220,22 @@ export const projectGallery = {
   images: [
     {
       slot: "PROJ-GALLERY-1",
-      alt: "Two people in black WATFlight hoodies work on an aircraft fuselage and wing at a workshop bench.",
-      imageClassName: "",
+      alt: "Illustrative image of an unfinished aircraft on a workbench: a carbon-fiber fuselage with an open avionics hatch and white wings, beside a mat of hand tools.",
+      imageClassName: "object-[50%_4%]",
     },
     {
       slot: "PROJ-GALLERY-2",
-      alt: "Two people in black WATFlight hoodies study hand-drawn system diagrams on a whiteboard in a workshop.",
-      imageClassName: "object-[50%_19.8%]",
+      alt: "Illustrative image of two people at a whiteboard with sketches of an aircraft and a blank block diagram.",
+      imageClassName: "",
     },
     {
       slot: "PROJ-GALLERY-3",
-      alt: "A person in a black hoodie works at a desk with two monitors showing source code and an aircraft flight-path view.",
-      imageClassName: "object-bottom",
+      alt: "Illustrative image of a desk with two monitors, one showing a 3D aircraft model and the other a flight path over terrain.",
+      imageClassName: "",
     },
     {
       slot: "PROJ-GALLERY-4",
-      alt: "A white WATFlight fixed-wing unmanned aircraft flying just above an airfield runway, with equipment out of focus in the foreground.",
+      alt: "Illustrative image of a white fixed-wing unmanned aircraft standing on an airfield runway.",
       imageClassName: "",
     },
   ] satisfies readonly GalleryImage[],
