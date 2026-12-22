@@ -28,7 +28,7 @@ const vars = (values: Record<`--${string}`, string>) => values as CSSProperties;
  * rule between them; below 1280px the hand-placed offsets give way to ordinary spacing. Between 1280
  * and 1440px the gap between a render and its text grows from 32px to the frame's 81px with the viewport
  * (one `clamp`), the left text may wrap (nowrap only from 1440px) and the row dividers end at the column
- * edge instead of the frame's fixed 537px, so nothing reaches the divider or the right rail.
+ * edge instead of the frame's fixed 537px, so nothing reaches the divider or the right margin.
  */
 export function ProjectSystem() {
   return (

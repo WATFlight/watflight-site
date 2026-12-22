@@ -26,7 +26,7 @@ const outlineColor = { blue: "border-blue/30", neutral: "border-rule" } as const
 const bracketSize = { lg: "size-5 md:size-[30px]", sm: "size-3.5 md:size-5" } as const;
 
 /**
- * A photograph in a corner-bracket frame (blue or neutral). The page's grid rails still draw over it.
+ * A photograph in a corner-bracket frame (blue or neutral).
  * Motion (app/motion.css): the picture develops and the four brackets lock in from just outside their
  * corners. The hero (`priority`) plays on first paint with the calibration sweep; the others play once
  * as they scroll into view.

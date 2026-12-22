@@ -21,7 +21,7 @@ export function SponsorshipWays() {
 
   return (
     <section aria-labelledby="sponsorship-ways-heading">
-      <PageContainer className="pt-14 pb-14 md:pt-20 md:pb-20 xl:pt-[85px] xl:pb-[66px]">
+      <PageContainer className="py-16 md:py-20 xl:py-24">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_41.6%] lg:gap-14">
           <div>
             <h2 id="sponsorship-ways-heading" data-reveal="" className={cn(h2Class, "text-ink")}>
@@ -31,7 +31,7 @@ export function SponsorshipWays() {
               {sponsorshipWays.description}
             </p>
 
-            <ul role="list" className="mt-10 max-w-[642px] xl:mt-[57px]">
+            <ul role="list" className="mt-10 max-w-[642px] xl:mt-14">
               {sponsorshipWays.items.map((item, index) => (
                 <li key={item.title} data-reveal="" className={cn(index > 0 && "pt-7 xl:pt-[30px]")}>
                   <article className="grid grid-cols-[56px_minmax(0,1fr)] md:grid-cols-[108px_minmax(0,1fr)]">

@@ -15,13 +15,6 @@ type CtaBandProps = {
    */
   fullViewport?: boolean;
   /**
-   * Optional overrides for the gap above the description and above the buttons. Home's frame uses
-   * 27px and 38px (the defaults, applied with classes so Home's markup is unchanged); the About frame
-   * uses 22px and 61px. Applied as inline margins only when given.
-   */
-  descriptionGap?: string;
-  actionsGap?: string;
-  /**
    * Replaces the default 1280px-and-up sizing of the cream area ("xl:min-h-[550px] xl:py-0", the About
    * frame) for a frame with another band height: Current Project uses "xl:min-h-[466px] xl:py-0".
    * Pass whole Tailwind classes so they are generated. Ignored with `fullViewport`; when omitted the
@@ -40,7 +33,7 @@ type CtaBandProps = {
  * cream fill. `data-header-theme="light"` tells HeaderTheme to switch the sticky header to its light
  * theme while the band is under it. By default, from 1280px the band is 550px tall with its content centered, as in the
  * comps; `fullViewport` makes the whole section (stacks included) at least one viewport tall.
- * Spacing between the title, subtitle, description and buttons follows the Home frame.
+ * Title, subtitle, description and buttons step down in size, and the gaps group them in that order.
  */
 export function CtaBand({
   id,
@@ -48,8 +41,6 @@ export function CtaBand({
   subtitle,
   description,
   fullViewport = false,
-  descriptionGap,
-  actionsGap,
   contentClassName,
   titleClassName,
   children,
@@ -75,15 +66,17 @@ export function CtaBand({
             {title}
           </h2>
           {subtitle ? (
-            <p data-reveal="" className="type-h2 mt-[9px] text-canvas">
+            <p data-reveal="" className="type-h4 mt-6 text-balance text-canvas md:mt-7">
               {subtitle}
             </p>
           ) : null}
           {description ? (
             <p
               data-reveal=""
-              className="type-band-body mt-[27px] max-w-[536px] text-surface"
-              style={descriptionGap ? { marginTop: descriptionGap } : undefined}
+              className={cn(
+                "type-band-body max-w-[536px] text-pretty text-surface",
+                subtitle ? "mt-4 md:mt-5" : "mt-6",
+              )}
             >
               {description}
             </p>
@@ -91,8 +84,7 @@ export function CtaBand({
           {children ? (
             <div
               data-reveal=""
-              className="mt-[38px] flex flex-wrap items-center justify-center gap-4 md:gap-[38px]"
-              style={actionsGap ? { marginTop: actionsGap } : undefined}
+              className="mt-10 flex flex-wrap items-center justify-center gap-4"
             >
               {children}
             </div>

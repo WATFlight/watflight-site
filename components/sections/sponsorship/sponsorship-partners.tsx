@@ -12,7 +12,7 @@ const MARQUEE_COPIES = 3;
 /**
  * Our partners (frame 340:771, revised after the owner's visual review): the title and one sentence, then
  * two open, full-bleed rows of white logos in Home's sponsor treatment: no enclosing border or box, the
- * page's #050505 background, the vertical grid rails running through (they paint above the logos), the same
+ * page's #050505 background, the same
  * artwork, text fallbacks, sizes, spacing, edge fade, pause control and loading behavior as Home's marquee.
  * Each row loops by itself, both move left at the same speed, and they start at different points in their
  * loops so they never line up into columns. The 23 organizations are split between the rows by a stored,
@@ -22,12 +22,12 @@ const MARQUEE_COPIES = 3;
 export function SponsorshipPartners() {
   return (
     <section aria-labelledby="sponsorship-partners-heading">
-      <div className="pt-14 pb-16 md:pt-20 md:pb-20 xl:pt-[62px] xl:pb-[80px]">
+      <div className="py-16 md:py-20 xl:py-24">
         <PageContainer>
           <h2 id="sponsorship-partners-heading" data-reveal="" className={cn(h2Class, "text-ink")}>
             {sponsorshipPartners.title}
           </h2>
-          <p data-reveal="" className="type-body-lg mt-4 max-w-[760px] text-ink-2 xl:mt-2.5">
+          <p data-reveal="" className="type-body-lg mt-4 max-w-[640px] text-pretty text-ink-2">
             {sponsorshipPartners.description}
           </p>
         </PageContainer>

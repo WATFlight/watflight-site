@@ -66,7 +66,6 @@ export type NewsStory = {
 export const newsHref = (story: Pick<NewsStory, "slug">) => `/news/${story.slug}`;
 
 export const newsHero = {
-  eyebrow: "NEWS",
   title: "LATEST FROM WATFLIGHT.",
   intro: "Development updates, milestones, build progress, team news, and press coverage.",
   /** Interface labels on the featured story card (not story content). */

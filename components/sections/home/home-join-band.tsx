@@ -4,8 +4,8 @@ import { CtaBand } from "@/components/ui/cta-band";
 import { joinBand } from "@/content/home";
 
 /**
- * Cream "JOIN WATFLIGHT" band (Home frame). The title is "JOIN" followed by the exact WATFlight
- * wordmark SVG from the frame, so the heading's accessible name is "JOIN WATFlight".
+ * Cream "JOIN WATFLIGHT" band (Home frame). The title is "JOIN" followed by the WATFlight logo (the supplied
+ * full logo, dark ink for the cream ground), so the heading's accessible name is "JOIN WATFlight".
  *
  * Owner-directed: this closing section fills a whole viewport below the sticky header
  * (`min-height: calc(100svh - var(--header-height))`), content centered both ways, rule stacks
@@ -17,14 +17,16 @@ export function HomeJoinBand() {
       id={joinBand.id}
       fullViewport
       title={
-        <span className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        // One line, one baseline. The wordmark is sized in em so it stays just under "JOIN" at every width;
+        // its `top` offset is the share of the artwork below the baseline (the descender of the "g").
+        <span className="inline-flex flex-wrap items-baseline justify-center gap-x-[0.44em] text-[length:min(2rem,calc((100vw-56px)/10.4))] leading-[1.15] md:text-[2.75rem] xl:text-[4rem]">
           <span>{joinBand.lead}</span>
           <Image
             src={joinBand.wordmarkSrc}
             alt={joinBand.wordmarkAlt}
-            width={457}
-            height={76}
-            className="h-auto w-[min(457px,72vw)]"
+            width={1433}
+            height={157}
+            className="relative top-[0.18em] h-auto w-[6.875em]"
           />
         </span>
       }

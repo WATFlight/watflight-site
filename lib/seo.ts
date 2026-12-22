@@ -5,14 +5,15 @@ export const siteUrl = "https://watflight.com";
 export const siteName = "WATFlight";
 
 /**
- * Social preview image: a 1200x630 crop of the Home hero photograph (`public/og-image.jpg`). It carries no text
- * and no new artwork, so it stays in step with the approved picture.
+ * Social preview image (`public/og-image.jpg`, 1200x630): the Home hero's concept picture, scaled down to the card
+ * width, with the WATFlight logo set over its darkened lower left. The picture is concept artwork (see `HOME-HERO`
+ * in content/assets.ts), so the alt text says so. The only lettering is the logo itself.
  */
 export const socialImage = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "A WATFlight aircraft on a dark, reflective floor.",
+  alt: "The WATFlight logo over concept artwork of a dark grey unmanned aircraft flying over a mountain valley under a cloudy evening sky.",
 };
 
 type PageSeo = {

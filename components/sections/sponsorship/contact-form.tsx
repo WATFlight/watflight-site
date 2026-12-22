@@ -30,7 +30,7 @@ function fieldError(field: ContactField, element: HTMLInputElement | HTMLTextAre
  *
  * Layout: each field is a label directly above its control (10px), 26px between rows. From 768px Name and
  * Company share the first row as two equal columns and Work email, Message and the actions span the full
- * form width (rail to rail); below 768px every field is one column. The actions sit under the Message field
+ * form width (margin to margin); below 768px every field is one column. The actions sit under the Message field
  * on the form's left edge. Name, Work email and Message are required (native `required`); Company is
  * optional and says so.
  *

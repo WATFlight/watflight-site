@@ -8,8 +8,7 @@ import { mission } from "@/content/home";
  * Mission (Home frame). Owner-directed change to the Figma treatment: the Earth-horizon image is
  * not an inset card any more. It fills the section's entire framed area, from the horizontal rule
  * above to the one below and from the left to the right edge, so no black space is left inside
- * those boundaries. The vertical grid rails render above it (z-grid layer) to keep the framing
- * visible.
+ * those boundaries.
  *
  * Composition: `object-cover` anchored right, 30% from the top, so the horizon and the bright
  * right side stay in frame (the 2.5:1 image only loses a thin slice at 1440px). The `earth-overlay`
@@ -35,7 +34,7 @@ export function HomeMission() {
       </div>
 
       <PageContainer className="relative z-10 pt-12 pb-[220px] md:pb-[260px] xl:pt-[93px] xl:pb-[114px]">
-        <div className="flex max-w-[695px] flex-col gap-6 xl:gap-[49px]">
+        <div className="flex max-w-[695px] flex-col gap-6 xl:gap-8">
           <SectionHeading id="home-mission-heading" title={mission.title} />
           <p data-reveal="" className="type-body-lg max-w-[586px] text-ink-2">
             {mission.body}

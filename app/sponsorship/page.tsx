@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Sponsorship",
   description:
-    "Support a student-driven team advancing innovative aerospace systems. Partner with WATFlight to invest in talent, technology and real-world impact.",
+    "Support a University of Waterloo student team researching aerial robotics and sustainable flight. Partner with WATFlight.",
   path: "/sponsorship",
 });
 
@@ -18,8 +18,7 @@ export const metadata: Metadata = pageMetadata({
 // section below is rebuilt as semantic HTML from the owner's PNG export, using it as visual direction
 // only; all of its copy is provisional (see docs/rebuild-notes.md, "Sponsorship page"). Full-width
 // #2B2B2B rules separate the hero, why, ways and partners sections and close the page above the contact
-// section; the grid rails overlay every section. The page has no cream band, so the sticky header stays
-// dark throughout.
+// section. The page has no cream band, so the sticky header stays dark throughout.
 export default function SponsorshipPage() {
   return (
     <>

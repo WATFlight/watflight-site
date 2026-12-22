@@ -5,7 +5,7 @@ import { PrimaryNav } from "@/components/layout/primary-nav";
 
 /**
  * Sticky header. The header element is the full-viewport surface: pinned to the top
- * (`sticky top-0`), in the `z-header` layer above images and the grid rails, with the 1px bottom
+ * (`sticky top-0`), in the `z-header` layer above images, with the 1px bottom
  * rule (drawn by `.site-header::before`) running edge to edge. Its height is `--header-height`
  * (74px, rule included), which the layout also uses for `scroll-margin-top` (on the page content, so focus and anchors clear the header) and the full-viewport
  * Join section.

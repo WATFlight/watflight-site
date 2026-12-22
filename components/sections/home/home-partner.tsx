@@ -19,7 +19,7 @@ export function HomePartner() {
   const [support, impact] = partner.exchange;
 
   return (
-    <section aria-labelledby="home-partner-heading" className="py-24 md:py-32 xl:py-40">
+    <section aria-labelledby="home-partner-heading" className="pt-20 pb-24 md:pt-24 md:pb-28 xl:pt-32 xl:pb-36">
       <PageContainer className="grid gap-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,520px)] xl:gap-x-16 xl:gap-y-0">
         <div>
           <SectionHeading id="home-partner-heading" title={partner.title} titleClassName="text-balance" />

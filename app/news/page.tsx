@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 // All copy, dates and stories are provisional (content/news.ts; docs/rebuild-notes.md, "News & Blog page"). The
 // three stories open SAMPLE article pages (app/news/[slug]), so this page is kept out of search indexing too
 // until real stories replace them. A full-width #2B2B2B rule separates the
-// featured story from Recent updates; the grid rails overlay every section, the sticky header stays dark (the
+// featured story from Recent updates; the sticky header stays dark (the
 // page has no cream band) and "News" is the active nav item. The page ends without a line of its own: the shared
 // footer's top rule is the single boundary.
 export default function NewsPage() {

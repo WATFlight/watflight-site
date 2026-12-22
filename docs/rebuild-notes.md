@@ -26,16 +26,16 @@ Downloaded from the asset URLs returned by the Home design-context call; no temp
 
 | Saved as | Figma layer | Used for |
 |---|---|---|
-| `public/images/home/hero-aircraft.png` | `image 10` | Hero photo |
+| ~~`public/images/home/hero-aircraft.png`~~ (removed 2026-12-19) | `image 10` | Was the hero photo; replaced, see "Expanded Home hero and standalone model (2026-12-21)" |
 | `public/images/home/earth-horizon.png` | `GLOBE` | Mission image |
 | (692x290 export, since removed) | `Screenshot 2026-10-28 at 9.25.59 PM 1` | Was the project image beside the project card; replaced, see "Image refinement (2026-12-04)" |
 | `public/images/home/development-progress-blueprints.png` | `image 11` | Source for the three development-progress crops |
 | `public/images/home/sponsors/*.png` (8 files) | `image 16, 23, 18, 19, 20, 24, 22, 25` | Sponsor logo sources, untouched (raster fills; names are read from the wordmark printed in each logo). The marquee uses the white versions in `sponsors/white/` |
 | `public/images/home/sponsors/white/*.png` (8 files) | same layers | One-colour white logo artwork made from the sources above, see "Sponsor logo treatment" |
-| `public/images/brand/watflight-lockup-dark.svg` | header `LOGO` | The same vector as the lockup with its fills changed to `#050505` (paths untouched); source of the header's light-theme variant |
-| `public/images/brand/watflight-lockup.svg` | header `LOGO` | Footer logo (the exact vector; replaces the earlier temporary lockup); also the source of the header variants and the favicon |
-| `public/images/brand/watflight-header-lockup.svg`, `-dark.svg` | owner refinement | Header logo: the two lockup vectors with only the wordmark scaled to 87% about the mark's vertical centre and set 9.5 units from it (was 10.7), viewBox narrowed to 192.28; the mark, height (36px) and header height are unchanged |
-| `public/images/brand/watflight-wordmark-dark.svg` | `WATFLIGHT-wordmark 1` (Join band) | Wordmark in the cream Join band |
+| ~~`public/images/brand/watflight-lockup-dark.svg`~~ (removed 2026-12-19) | header `LOGO` | The same vector as the lockup with its fills changed to `#050505` (paths untouched); source of the header's light-theme variant |
+| ~~`public/images/brand/watflight-lockup.svg`~~ (removed 2026-12-19) | header `LOGO` | Footer logo (the exact vector; replaces the earlier temporary lockup); also the source of the header variants and the favicon |
+| ~~`public/images/brand/watflight-header-lockup.svg`, `-dark.svg`~~ (removed 2026-12-19) | owner refinement | Header logo: the two lockup vectors with only the wordmark scaled to 87% about the mark's vertical centre and set 9.5 units from it (was 10.7), viewBox narrowed to 192.28; the mark, height (36px) and header height are unchanged |
+| ~~`public/images/brand/watflight-wordmark-dark.svg`~~ (removed 2026-12-19) | `WATFLIGHT-wordmark 1` (Join band) | Was the wordmark in the cream Join band; the band now uses `watflight-logo-dark.svg` |
 | `public/images/icons/support.svg`, `airplane-departure.svg`, `arrow-right.svg` | `Vector`, `streamline-cyber-color:airplane-departure`, `ant-design:arrow-right-outlined` | "Partner with us" diagram |
 | `public/images/icons/social-linkedin.svg`, `social-instagram.svg`, `social-discord.svg` | footer `akar-icons:*` | Footer social links |
 
@@ -262,7 +262,7 @@ Built from the Current Project frame, the Design System frame (`77:2`) and the s
 
 | Saved as | Figma layer | Used for |
 |---|---|---|
-| `hydrogen-electric-uav-hero.png` (2172x724, transparent PNG) | `image 27` | Hero, slot `PROJ-HERO`. **Not** the Home project image: that is a different layer (`Screenshot 2026-10-28 at 9.25.59 PM 1`, 692x290, different pixels), so a page-specific export is used |
+| ~~`hydrogen-electric-uav-hero.png`~~ (2172x724, removed 2026-12-19; replaced by the supplied UAV banner) | `image 27` | Hero, slot `PROJ-HERO`. **Not** the Home project image: that is a different layer (`Screenshot 2026-10-28 at 9.25.59 PM 1`, 692x290, different pixels), so a page-specific export is used |
 | `component-propulsion-system.png` (114x44) | `image 28` | Render beside "Hydrogen-Electric Propulsion System", `PROJ-COMP-1` |
 | `component-aircraft-power-system.png` (116x48) | `image 29` | Render beside "Aircraft Power System", `PROJ-COMP-2` |
 | `component-flight-control-stack.png` (112x45) | `image 30` | Render beside "Flight Control Stack", `PROJ-COMP-3` |
@@ -808,7 +808,7 @@ An audit of the live site (forms, every link, responsive widths down to 320px an
 
 - **Forms put personal data in the URL when JavaScript was off.** Both `<form>`s had no `method`, so a submit before hydration or with scripts blocked became a GET (`?name=...&email=...&message=...`), which ends up in history, request logs and referrers. They now carry `method="post" action="/api/forms" encType="multipart/form-data"` as a privacy guard. This is **not** a working no-JavaScript submission flow: the spam check needs JavaScript, so such a submit is rejected by the API (HTTP 400 JSON), nothing is sent, and the URL stays free of form data. React's `onSubmit` still handles every real submit.
 - **The favicon, Apple touch icon and `icon.svg` were the v0 template logo.** They are rebuilt from the WATFlight hexagon mark in `public/images/brand/watflight-lockup.svg` (cream on `#050505`): `public/icon.svg`, `icon-32x32.png`, `apple-icon.png` (full-bleed, iOS rounds it) and `favicon.ico` (16/32/48). The two `icon-light/dark-32x32.png` files were removed.
-- **SEO and sharing:** `lib/seo.ts` (`siteUrl`, `pageMetadata`), `metadataBase`, canonical URLs, Open Graph and Twitter cards for the five indexable pages, `app/robots.ts`, `app/sitemap.ts`, and `public/og-image.jpg` (a 1200x630 crop of the Home hero photograph; no text, no new artwork). The News pages keep `noindex, nofollow` and carry no canonical.
+- **SEO and sharing:** `lib/seo.ts` (`siteUrl`, `pageMetadata`), `metadataBase`, canonical URLs, Open Graph and Twitter cards for the five indexable pages, `app/robots.ts`, `app/sitemap.ts`, and `public/og-image.jpg` (1200x630; rebuilt 2026-12-21 from the Home concept picture with the logo over its lower left, see "Expanded Home hero and standalone model (2026-12-21)"). The News pages keep `noindex, nofollow` and carry no canonical.
 - **404 and error pages:** `app/not-found.tsx` (the default was black text on a white block inside the dark shell, with the Home title) and `app/error.tsx` (retry or leave; it shows and logs nothing from the error).
 - **LCP, tried and not kept:** Lighthouse notes that Next 16 preloads a `priority` hero image without `fetchpriority="high"`. Adding the hint to `MediaFrame` made the flag go away but gave no measurable LCP gain in a mobile-preset A/B against the production tree (Sponsorship unchanged; Home within run-to-run noise, roughly 2.9 to 3.2s either way, because the Home hero's wait is its intro rather than the image fetch), so it was reverted. Compare runs only when the image cache is warm and the runs alternate, or the order skews the result.
 - **Link purpose:** the About "Learn more" and Join "LEARN MORE" links keep their visible copy and add visually hidden text ("about joining the team", "about the subteams").
@@ -848,3 +848,80 @@ Rejected: `join-cta-aircraft.png` (a pure side profile with main-gear legs splay
 **Release (2026-12-07).** The owner approved the pictures for release without visible "Illustrative image" labels: that wording stays in alt text only (News keeps its visible "Sample illustration" captions). The 16 files these pictures replaced (one on Home, one on About, four on Projects, two on Sponsorship, five on Join, three on News) were removed from `public/images/` in the same release. The tables above keep their Figma layers, crops and sizes; commit `e4a60ef` is the last one that contains the files.
 
 **Still blurry or flawed:** the four `PROJ-COMP-*` renders (tiny originals, unchanged on purpose); the Home hero (1672x941, enlarged 1.72x on 2x screens; a 2880x1620 16:9 source would be sharp at its 1440x810 maximum) and the Home Earth horizon (1983x793, already enlarged 1.29x on standard 2560px screens and short of 2x from 1280px up; a 2.5:1 source of about 3840x1540 would cover 2x screens to 1920px and the tall phone crop).
+
+## Branding and imagery pass (2026-12-19)
+
+Local only; nothing committed, pushed or deployed. **The Home hero, Projects picture, thumbnail and image limits below were superseded on 2026-12-21 (next section); the logo and header notes still apply.** Inputs supplied by the team: `full_logo.png` (2170x725), `logo_square.png` (800x800) and `watflight-linkedin-cover-no-logo-1512x256.png` (the UAV banner).
+
+**Logo.** `public/images/brand/watflight-logo.svg` (cream `#F4F4F0`, for dark grounds) and `watflight-logo-dark.svg` (`#050505`, cream grounds and the light header) are one vector wordmark, viewBox 1432.97 x 157.27. `watflight-mark.svg` / `-dark.svg` are the standalone arrow mark (300.03 x 167.52). They are measured reconstructions, not an original vector master and not a font: each outline was extracted from the PNG at sub-pixel precision and rebuilt from the fewest straight lines and circular arcs that stay within tolerance (wordmark: largest contour deviation 0.51px on the 2170px source, 0.59px on the arrow, rms 0.18px; mark: 0.49px, rms 0.08px, IoU 0.9955). The wordmark's own arrow differs slightly from the square mark's, so each is kept as drawn. Ink colours follow the header tokens rather than the pure white of the PNGs. `components/ui/logo.tsx` serves the header (22px tall, themed swap) and the footer (full width of the 429px link); the Join band uses the dark file. `public/icon.svg`, `apple-icon.png`, `icon-32x32.png` and `favicon.ico` (16/32/48) are rebuilt from the mark. An original SVG/AI/PDF/Figma master would replace the reconstruction exactly.
+
+**Header navigation.** The hover underline is removed (`.nav-link` rules deleted from `app/motion.css`); hover is a colour change only (`--hdr-link-hover`) and the global 2px `:focus-visible` ring is unchanged. The active-page bar remains: 2px, flush with the header's bottom rule, the width of the label (the Join cell's bar spans the cell between its 32px paddings), so it stays about 21px from the focus ring.
+
+**Home hero.** The photograph is replaced by the banner at its own 1512x256 proportions (never stretched into the old 1440x810 box), directly under the header; headline, introduction and actions sit beneath it (two columns from 1280px, stacked below; from 1280px the hero fills the first screen, at most 920px). From 1024px the whole banner shows at up to 1440px wide (never enlarged on a 1x screen); below that a fixed-height band crops sideways only, to the aircraft. `quality={90}` (hence `images.qualities` in `next.config.mjs` and a `quality` prop on `MediaFrame`) and no parallax, so the picture stays crisp. The "hangar awakening" sequence is kept and re-timed for the banner-first order (veil and light pass over the banner, headline exposed by the same slanted edge, copy and actions, four brackets around the aircraft from 1024px); the drawn trace, node, ticks, headline rule, horizon and scroll hand-off line were removed because the banner has its own route line and node. Reduced motion shows the finished hero.
+
+**Projects.** `PROJ-HERO` is the same banner file: eyebrow, headline, the banner band (hairline border, soft top and bottom fade) and then the introduction (left) and goal (right) paragraphs from 1024px; nothing is set over the picture any more and the page's tall 745px stage is gone. `PROJ-COMP-4` ("UAV Platform") is a feathered 362x136 crop of the banner. Unchanged and showing other aircraft: the four roadmap line-art illustrations, the four "Inside the project" gallery photographs and the Home "What we are building" card picture. Alt text calls the banner concept artwork and makes no claim that it shows the built aircraft; `content/assets.ts` carries the same note.
+
+**Image limits.** Banner 1512x256: crisp at 1x up to 1512px; at 1440px on a 2x screen it is enlarged about 1.9x. A crisp 2x hero needs a 3024x512 (or larger) original of this exact image; a taller or full-bleed hero needs a taller master. Further views of the same UAV are needed before the roadmap, gallery and Home project pictures can show it too.
+
+## Expanded Home hero and standalone model (2026-12-21)
+
+Local only; nothing committed, pushed or deployed. Two team-supplied concept pictures, copied unmodified: `home-hero-expanded-concept.png` (1672x941) as `images/home/hero-uav-valley-concept.png`, and `uav-model-dark-concept.png` (2172x724) as `images/projects/uav-model-concept.png`. Both are **concept artwork**: neither is a photograph, and neither shows a built or technically approved aircraft. Alt text and `content/assets.ts` say so. `uav-isolated-model-draft.png` is not used (artefacts in its transparent edges).
+
+**Home.** The picture is the whole first screen again: full width up to 1920px (feathered beyond), 660 to 941px tall from 1024px, with the headline bottom left and the copy and actions bottom right. Below 1024px it is a near-square band with the headline overlapping its lower third; on a phone held sideways it is one screen tall. It is anchored right so both wing tips stay in view. The "hangar awakening" entrance is re-timed for the overlaid layout; the brackets sit on the picture itself (`.hm-cover`), so they follow the crop. Reduced motion shows the finished hero.
+
+**Projects.** The aircraft alone, whole (never cropped), across the content width. Its ground is levels 0 to 4, not `#050505`, so it is composited with `mix-blend-mode: lighten`; the file is not edited. The border and fade of the banner band are gone. `PROJ-COMP-4` is a uniform 2x reduction of the same model on `#050505`.
+
+**Sharpness (measured, delivered pixels against screen pixels).** Home on a 1x screen is enlarged only at 1920 (1.15x). On a 2x screen it is soft: 1.36x at 768, 1.48x at 1024, 1.54x at 1280, 1.76x at 1440, 2.3x at 1920; phones are not enlarged. A crisp 2x hero needs an original of this exact picture about 3840x2160. The Projects model is never enlarged on 1x and at most 1.21x on 2x (1312px wide); 2624px wide or more would remove that. The thumbnail is exact at 2x.
+
+`images/home/hero-uav-banner.png` (1512x256, 2026-12-19) is no longer referenced by the site; it is kept locally, outside the repository, until the team decides.
+
+## Mission copy and page structure (2026-12-21)
+
+Owner direction. It replaces the earlier single hydrogen-electric program wherever the two differ.
+
+**Sources.** The mission and project wording follow the team's internal pages, read on 2026-12-21. GV-01 technical
+approvals are pending, and GV-00 milestones are plans. The claim-by-claim record is kept privately, outside this
+repository.
+
+- **Home:** the hero line now only identifies the team; the mission, project card, partner and join copy
+  follow the mission. The project card names GV-00 and GV-01.
+- **About:** research-focused intro, the three pillars, and subteam descriptions from Teamspace Home. The five
+  lead cards are unchanged, Danica included.
+- **Projects:** hero with the standalone concept render (not a picture of either aircraft), a card each for
+  GV-00 and GV-01, a "More coming" line and the call-to-action. `project-system.tsx`, `project-roadmap.tsx`
+  and `project-gallery.tsx`, their data in `content/projects.ts` and their images are kept but not rendered.
+- **Navigation:** News is out of the header and footer. `/news` routes are unchanged, `noindex`, and not in the
+  sitemap.
+- **Sponsors:** roster unchanged.
+
+**Open items**
+
+- The sponsor roster is unchanged and still needs the owner's review.
+- The About journey dates and stages and the Join page's subteam task lists have no Notion source.
+
+## Intermittent hydration error (2026-12-22)
+
+- **Symptom:** React error #418 on a small share of full page loads of a production build, on all five main pages. React
+  then threw away the server HTML and rendered the page again in the browser.
+- **Cause:** `<main>` held the page directly. When the page's client code was still loading, the React 19.3 canary that
+  Next 16.0.10 bundles restarted `<main>` without rewinding its hydration position. The layout is the same in commit
+  `1e38dfa`, so the fault predates the changes above.
+- **Fix:** a keyed `<Fragment>` around `{children}` in `app/layout.tsx`. It adds no markup. Do not unwrap it; recheck it
+  after a Next upgrade.
+- **Measured locally (headless Chrome, five pages, widths 1440 to 320):** 38 errors in 944 loads before, 0 in 1,056
+  after. Slowed HTML delivery showed none before or after. The development server showed none before the fix.
+- **Not covered:** the live site, Safari, Firefox and real devices. The same React fault could still occur where another
+  element directly wraps a client component that loads late; none did in these runs.
+
+## Design refinement (2026-12-22)
+
+- **Side rails removed.** The two decorative vertical lines at the page sides are gone, with `GridRails` and
+  `--rail-inset`. Things that were placed against them now use the page margin (`--page-margin`). Horizontal rules,
+  card borders and the separators inside sections stay. This replaces the earlier notes about the grid rails.
+- **Eyebrow labels removed.** No label or blue dash sits above a heading any more, including the 404 and error pages.
+  Form labels, dates, project status, article metadata and the sample notice stay.
+- **Home Join band.** "JOIN" and the logo share one baseline on one line at every width; the subtitle, description and
+  buttons step down from there. The shared cream band uses the same gaps on Home, About and Projects.
+- **Header logo** is 20px tall (was 22px). The header height and navigation are unchanged.
+- **Spacing** was tuned page by page; copy and imagery are unchanged.
+- **Home headline on phones** is about 7% smaller, so it sets in three lines with no word left alone. Desktop and tablet are unchanged.

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { Geist } from 'next/font/google'
 import localFont from 'next/font/local'
@@ -6,7 +6,6 @@ import { Analytics } from '@vercel/analytics/next'
 import { SkipLink } from '@/components/layout/skip-link'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
-import { GridRails } from '@/components/ui/grid-rails'
 import { MotionBoot } from '@/components/motion/motion-boot'
 import { MotionController } from '@/components/motion/motion-controller'
 import { siteName, siteUrl, socialImage } from '@/lib/seo'
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
     template: '%s | WATFlight',
   },
   description:
-    'WATFlight is a student-run design team at the University of Waterloo designing, building and flying innovative aerospace systems.',
+    'WATFlight is a University of Waterloo student design team advancing sustainable aviation through aerial robotics research.',
   // Defaults for pages that do not set their own (the News samples, the 404 page). Indexable pages set the full
   // set through `pageMetadata` in lib/seo.ts.
   openGraph: { type: 'website', siteName, locale: 'en_CA', images: [socialImage] },
@@ -72,13 +71,15 @@ export default function RootLayout({
         <MotionBoot />
       </head>
       <body className="font-sans antialiased">
-        {/* Stacking layers (documented in app/globals.css): content < grid rails < sticky header. */}
+        {/* Stacking layers are documented in app/globals.css: content, then the sticky header. */}
         <div className="relative isolate flex min-h-dvh flex-col">
-          <GridRails />
           <SkipLink />
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
-            {children}
+            {/* Do not unwrap. When <main> holds the page directly and the page's code is still loading, React
+                19.3 canary (bundled with Next 16.0) restarts <main> without rewinding its hydration position and
+                re-renders the whole page (error #418). A keyed Fragment takes the wait instead and adds no markup. */}
+            <Fragment key="page">{children}</Fragment>
           </main>
           <SiteFooter />
         </div>

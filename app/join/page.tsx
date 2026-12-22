@@ -16,8 +16,7 @@ export const metadata: Metadata = pageMetadata({
 // Join the Team (Figma frame 344:1128). The frame is the owner's 3x PNG export of a flattened, AI-generated
 // design reference, rebuilt here as semantic HTML: only its five photographs were extracted (public/images/join).
 // All copy is provisional (content/join.ts; docs/rebuild-notes.md, "Join the Team page"). Full-width #2B2B2B
-// rules separate the hero, subteams, how-to-apply and project sections; the grid rails overlay every section,
-// the sticky header stays dark (the page has no cream band) and "Join WATFlight" is the active nav item.
+// rules separate the hero, subteams, how-to-apply and project sections; the sticky header stays dark (the page has no cream band) and "Join WATFlight" is the active nav item.
 export default function JoinPage() {
   return (
     <>

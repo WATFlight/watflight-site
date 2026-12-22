@@ -6,8 +6,7 @@ import { cardTitleClass, sectionTitleClass } from "@/components/sections/join/st
 import { joinSubteams } from "@/content/join";
 
 /**
- * Subteams (frame 344:1128, 1440px reference): the blue accent dash and the "SUBTEAMS" heading at the left
- * of one row (owner refinement: the label that repeated "SUBTEAMS" is gone, the dash keeps its place) and a short
+ * Subteams (frame 344:1128, 1440px reference): the "SUBTEAMS" heading at the left of one row and a short
  * paragraph at the right (from 1280px; stacked below), then three entries. Each entry is an `article`
  * in a list: its own picture in a grey corner-bracket frame (5:3), a line icon, an `h3`, a description and a bulleted
  * `ul`. From 1280px the entries are three equal columns 52px apart with a 1px #2B2B2B separator centered in
@@ -21,23 +20,17 @@ import { joinSubteams } from "@/content/join";
 export function JoinSubteams() {
   return (
     <section id={joinSubteams.id} aria-labelledby="join-subteams-heading">
-      <PageContainer className="py-14 md:py-20 xl:pt-[68px] xl:pb-[43px]">
-        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between xl:gap-12">
-          <div>
-            {/* The eyebrow's 16px line with only its dash, so the heading keeps its distance from the dash. */}
-            <div aria-hidden="true" className="flex h-4 items-center">
-              <span data-reveal="rule" className="block h-0.5 w-8 bg-blue" />
-            </div>
-            <h2 id="join-subteams-heading" data-reveal="" className={cn(sectionTitleClass, "mt-4 text-ink")}>
-              {joinSubteams.title}
-            </h2>
-          </div>
+      <PageContainer className="py-16 md:py-20 xl:py-24">
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between xl:gap-12">
+          <h2 id="join-subteams-heading" data-reveal="" className={cn(sectionTitleClass, "text-ink")}>
+            {joinSubteams.title}
+          </h2>
           <p data-reveal="" className="type-body max-w-[460px] text-ink-2 xl:max-w-[384px]">
             {joinSubteams.description}
           </p>
         </div>
 
-        <ul role="list" className="mt-10 grid gap-14 md:mt-12 md:gap-16 xl:mt-[73px] xl:grid-cols-3 xl:gap-x-[52px] xl:gap-y-0">
+        <ul role="list" className="mt-10 grid gap-14 md:mt-12 md:gap-16 xl:mt-16 xl:grid-cols-3 xl:gap-x-[52px] xl:gap-y-0">
           {joinSubteams.teams.map((team, index) => (
             <li
               key={team.name}
@@ -49,7 +42,7 @@ export function JoinSubteams() {
               )}
             >
               {/* Phones: picture over text. 768px to 1279px: picture at the left, text at the right. From 1280px: a column. */}
-              <article className="md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-x-10 xl:block xl:pb-6">
+              <article className="md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-x-10 xl:block">
                 <JoinFramedPhoto
                   slot={team.image.slot}
                   alt={team.image.alt}

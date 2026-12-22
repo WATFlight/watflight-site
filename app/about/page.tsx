@@ -12,12 +12,12 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "WATFlight is a student-led engineering design team at the University of Waterloo designing, simulating, building, and flight-testing sustainable and autonomous unmanned aircraft systems.",
+    "WATFlight is a research-focused University of Waterloo student design team advancing sustainable aviation through interdisciplinary aerial robotics research.",
   path: "/about",
 });
 
 // About (Figma frame 262:80). Full-width #2B2B2B rules sit under the hero and (when advisors exist)
-// above the faculty section; the vertical grid rails overlay every section (z-grid layer). The
+// above the faculty section. The
 // faculty section renders nothing while its advisor list is empty, and the sticky header turns light
 // only while the cream call-to-action band is under it.
 export default function AboutPage() {

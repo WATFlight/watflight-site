@@ -31,8 +31,6 @@ const WHEEL_LERP = 0.16;
 const HERO_FAST_RATE = 9;
 /** After this long the opening is over; stop listening for interruptions. */
 const HERO_INTRO_MAX_MS = 7000;
-/** Scroll distance over which the Home hero's hand-off line draws. */
-const HERO_HANDOFF_PX = 320;
 /** Where the "reading line" sits (share of the viewport height) for connector progress. */
 const READING_LINE = 0.62;
 
@@ -100,7 +98,7 @@ function observeReveals(): () => void {
 /**
  * The hero's opening is pure CSS (it starts on first paint, with no JavaScript). The first time the visitor
  * scrolls, presses a key (Tab included), touches, clicks, or focuses something in the hero, every running
- * hero animation (and the grid rails) is fast-forwarded through the Web Animations API, so it settles in a
+ * hero animation is fast-forwarded through the Web Animations API, so it settles in a
  * fraction of a second instead of being cut or left to finish. An intent that happened before this ran was
  * recorded by the boot script (`window.__heroIntent`).
  */
@@ -116,7 +114,7 @@ function heroIntroInterrupt(): () => void {
     document.getAnimations().forEach((animation) => {
       const target = (animation.effect as KeyframeEffect | null)?.target;
       if (!(target instanceof Element)) return;
-      if (hero.contains(target) || target.closest("[data-rail]")) {
+      if (hero.contains(target)) {
         if (animation.playState === "running") animation.playbackRate = HERO_FAST_RATE;
       }
     });
@@ -226,10 +224,7 @@ function trackScrollLinked(): () => void {
     mode: element.dataset.parallax ?? "settle",
     visible: false,
   }));
-  // Home hero hand-off: --hp (0 to 1 over the first HERO_HANDOFF_PX of scroll) draws the line that runs from the
-  // hero down into the rule that closes it. Written on the shared scroll subscription, only while it can change.
-  const heroes = Array.from(document.querySelectorAll<HTMLElement>("[data-hero]")).map((element) => ({ element, last: -1 }));
-  if (tracks.length === 0 && frames.length === 0 && heroes.length === 0) return noop;
+  if (tracks.length === 0 && frames.length === 0) return noop;
 
   let first = true;
   let latest: ScrollSnapshot | null = null;
@@ -258,13 +253,6 @@ function trackScrollLinked(): () => void {
       }
       markReached(track);
       if (track.reached >= 1) track.done = true;
-    }
-
-    for (const hero of heroes) {
-      const value = Math.round(clamp(snapshot.scrollY / HERO_HANDOFF_PX) * 1000) / 1000;
-      if (value === hero.last) continue;
-      hero.last = value;
-      hero.element.style.setProperty("--hp", String(value));
     }
 
     for (const frame of frames) {
@@ -329,7 +317,6 @@ function trackScrollLinked(): () => void {
     unsubscribe();
     observer?.disconnect();
     resizeObserver?.disconnect();
-    heroes.forEach((hero) => hero.element.style.removeProperty("--hp"));
     frames.forEach((frame) => {
       frame.element.removeAttribute("data-pp");
       frame.element.style.removeProperty("--pp");

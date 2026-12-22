@@ -26,12 +26,17 @@ function isActive(segments: string[], href: string): boolean {
   return segments.length === 1 || (sectionsWithChildPages.includes(section) && segments.length === 2);
 }
 
-const linkClasses =
-  "nav-link type-nav hover:text-[var(--hdr-link-hover)] active:text-blue-dark";
+// Hover is a colour change only (no underline). Keyboard focus is the global 2px ring, coloured by the header
+// theme (`--hdr-focus`); it sits 2px outside the label box, nowhere near the active-page bar on the header rule.
+const linkClasses = "type-nav hover:text-[var(--hdr-link-hover)] active:text-blue-dark";
+
+// The active-page bar: 2px high, its bottom edge flush with the header's bottom edge, so it sits on the 1px
+// rule (covering it) and 1px above. #3F7CFF on the dark header, #1F4FBF on the cream one.
+const activeBar = "motion-underline absolute bottom-0 z-10 h-[2px] bg-blue group-data-[theme=light]/header:bg-blue-dark";
 
 /**
  * Primary navigation, the only Client Component in the shell. It needs the current pathname for the
- * active state (`aria-current="page"`, blue text, short blue underline sitting on the header rule)
+ * active state (`aria-current="page"`, blue text, a blue bar the width of the label sitting on the header rule)
  * and local state for the mobile disclosure menu. The menu closes on Escape (focus returns to the
  * toggle) and whenever the route changes.
  *
@@ -67,7 +72,7 @@ export function PrimaryNav() {
       {/* Desktop navigation (from 1024px): Geist Medium 16/24 labels, 32px gaps (40px from 1280px,
           where there is room; at 1024px 40px would leave the logo only ~12px of air). The Join WATFlight
           button lives in its own full-height cell: the 1px left border of that cell is the divider
-          between News and the button, so it runs from the header's top edge to its bottom rule.
+          before the button, so it runs from the header's top edge to its bottom rule.
           The button is centered in the cell with 32px on each side; the negative right margin keeps
           the button's right edge on the page margin, as in Figma. */}
       <nav aria-label="Primary" data-enter="fade" data-step="1" className="hidden lg:block">
@@ -87,12 +92,7 @@ export function PrimaryNav() {
                 >
                   {label}
                 </Link>
-                {active ? (
-                  <span
-                    aria-hidden="true"
-                    className="motion-underline absolute bottom-0 left-1/2 z-10 h-[2px] w-[47px] -translate-x-1/2 bg-blue"
-                  />
-                ) : null}
+                {active ? <span aria-hidden="true" className={cn(activeBar, "inset-x-0")} /> : null}
               </li>
             );
           })}
@@ -100,12 +100,8 @@ export function PrimaryNav() {
             <Button href={joinCta.href} variant="join" aria-current={joinActive ? "page" : undefined}>
               {joinCta.label}
             </Button>
-            {joinActive ? (
-              <span
-                aria-hidden="true"
-                className="motion-underline absolute bottom-0 left-1/2 z-10 h-[2px] w-[131px] -translate-x-1/2 bg-blue"
-              />
-            ) : null}
+            {/* The cell has 32px of padding each side, so inset-x-8 puts the bar exactly under the button. */}
+            {joinActive ? <span aria-hidden="true" className={cn(activeBar, "inset-x-8")} /> : null}
           </li>
         </ul>
       </nav>

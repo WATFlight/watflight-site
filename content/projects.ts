@@ -1,25 +1,51 @@
-// Typed content for the Current Project page (Figma frame 333:496).
+// Typed content for the Projects page.
 //
-// All copy is the frame's own text. Two corrections were applied (docs/rebuild-notes.md, "Current
-// Project page"): "Hydrogen=electric" is "Hydrogen-electric" (as instructed), and "Manages and
-// distribute" is "Manages and distributes". "low emission" is "low-emission", the same fix Home
-// already applies to this sentence. Every technical statement here is pending team verification
-// before launch; no figure that is not in the frame has been added.
+// The page shows two separate development efforts, GV-00 and GV-01, and a short "More coming" line
+// (owner, 2026-12-21). State only what has a source: the two Notion page titles, the owner's status notes
+// (GV-01 technical approvals are pending; GV-00 milestones are plans) and the mission on Teamspace Home.
+// No specification, date, figure or completed milestone has been confirmed, so none is given.
+//
+// The hydrogen-electric system, specification, roadmap and gallery sections from frame 333:496 are no longer
+// rendered (app/projects/page.tsx). Their data further down is unverified and is kept only for reuse.
 
 import type { AssetSlotId } from "@/content/assets";
 
 export type ProjectAction = { label: string; href: string; variant: "light" | "dark" };
 
 export const projectHero = {
-  eyebrow: "Current project",
-  // The frame sets "hydrogen-electric" and "UAV program" as two lines (lowercase source text: the
-  // SC Wide cut draws lowercase as small caps).
-  titleLines: ["hydrogen-electric", "UAV program"] as const,
-  intro:
-    "We are developing a hydrogen-electric unmanned aerial vehicle designed for long-endurance, low-emission flight through autonomous operation",
-  goal: "Our goal is to advance sustainable aviation by designing, building and testing an efficient and autonomous aircraft platform.",
+  // Lowercase source text: the SC Wide cut draws lowercase as small caps.
+  titleLines: ["our", "UAV projects"] as const,
+  intro: "Two separate development efforts, each exploring a different way to power electric flight.",
+  goal: "The team’s shared goal is longer, smarter and more energy-efficient flight.",
+  // Concept artwork (see `PROJ-HERO` in content/assets.ts): the UAV design on its own, not a photograph and not
+  // verified as the built or an approved aircraft, and the alt text says so. The picture carries no markings.
   imageAlt:
-    "A white fixed-wing unmanned aircraft with blue accents, a rear-mounted propeller and the WATFLIGHT logo on its fuselage.",
+    "Concept artwork: a dark grey unmanned aircraft with a long straight wing, a camera under the nose, a rear propeller and two tail booms joined by a horizontal tailplane, shown alone on a black background.",
+};
+
+export type ProjectEffort = { code: string; title: string; description: string; status: string };
+
+/**
+ * The two development efforts. The shared concept render in the hero is not a picture of either aircraft,
+ * so neither entry carries an image.
+ */
+export const projectEfforts = {
+  title: "what we are developing",
+  items: [
+    {
+      code: "GV-00",
+      title: "Lithium-battery UAV",
+      description: "An unmanned aircraft powered by a lithium battery.",
+      status: "In development. Upcoming milestones are plans.",
+    },
+    {
+      code: "GV-01",
+      title: "Fuel-cell electric UAV",
+      description: "An unmanned aircraft with a fuel-cell electric power system.",
+      status: "In development. Technical approvals are pending.",
+    },
+  ] satisfies readonly ProjectEffort[],
+  more: { title: "More coming", description: "New projects will be added here as they take shape." },
 };
 
 /** One entry of the "Hydrogen-Electric System" list. `titleTop` and `descriptionGap` reproduce the frame's hand-placed text at 1440px. */
@@ -245,6 +271,6 @@ export const projectCta = {
   id: "project-cta",
   title: "help us take the next step.",
   description:
-    "Industry partners can support the continued development, testing and flight of our hydrogen-electric UAV program",
+    "Industry partners can support the continued development and testing of our UAV projects.",
   actions: [{ label: "Sponsor WATFlight", href: "/sponsorship", variant: "dark" }] satisfies readonly ProjectAction[],
 };

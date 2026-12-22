@@ -10,6 +10,8 @@ type MediaFrameProps = {
   /** Realistic `sizes` for the layout the frame sits in (required because the image uses `fill`). */
   sizes: string;
   priority?: boolean;
+  /** Encoder quality for the optimized image (must be listed in `images.qualities` in next.config.mjs). */
+  quality?: number;
   bordered?: boolean;
   /**
    * Skip the registry aspect ratio so the frame can be sized by its parent (stretch, absolute
@@ -46,6 +48,7 @@ export function MediaFrame({
   alt,
   sizes,
   priority = false,
+  quality,
   bordered = false,
   fluid = false,
   overlayClassName,
@@ -75,6 +78,7 @@ export function MediaFrame({
             fill
             sizes={sizes}
             priority={priority}
+            quality={quality}
             className={cn("object-cover", imageClassName)}
           />
           {overlayClassName ? (

@@ -21,8 +21,8 @@ type AboutSubteamsProps = {
  * owner-approved deviation from the frame's proportions (the frame draws 420x135 cards with no bottom
  * border and a detached "LEARN MORE" link under them); docs/rebuild-notes.md records it.
  *
- * - Section: 124px of padding above and below from 1280px (96px from 768px, 64px below). The team
- *   section above keeps its own bottom padding, so the visible gap above the heading is that plus this.
+ * - Section: the padding above (128px from 1280px) is the whole gap from the team cards, which have none
+ *   below them; underneath it is 112px (96px from 768px, 64px below).
  * - Header row: "SUBTEAM DISCIPLINES" and "LEARN MORE" (still `/join`) share one row from 768px, the link
  *   at the right and vertically centered on the heading; on phones the link sits 16px under the heading.
  *   An invisible `::after` keeps the link's touch target about 48px high without moving the label or its
@@ -33,7 +33,7 @@ type AboutSubteamsProps = {
  *   at one shared offset, body copy stays Geist 16/25, and its width is capped (320px on desktop, 448px
  *   below) so lines are not stretched. The cards are not interactive: no hover, no cursor change.
  * - Grid: three equal columns from 1200px, one full-width card per row below (never two plus one),
- *   inside the page margins and rails with no horizontal overflow.
+ *   inside the page margins with no horizontal overflow.
  *
  * Responsive values that change at 768 and 1200px use arbitrary `min-[...]` variants throughout (Tailwind
  * emits those before the named screens, so mixing the two for one property would make `md:` win at 1200px).
@@ -41,7 +41,7 @@ type AboutSubteamsProps = {
 export const AboutSubteams: FC<AboutSubteamsProps> = () => {
   return (
     <section aria-labelledby="about-subteams-heading">
-      <PageContainer className="py-16 md:py-24 xl:py-[124px]">
+      <PageContainer className="pt-20 pb-16 md:pt-24 md:pb-24 xl:pt-32 xl:pb-28">
         <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
           <SectionHeading as="h2" size="h2" id="about-subteams-heading" title={subteams.title} />
           {/* The ::after widens the touch target to about 48px high (it is measured from the padding box,

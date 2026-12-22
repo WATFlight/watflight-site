@@ -8,11 +8,10 @@
 // transcription: the form button reads "SEND INQURIY" in the export and is "Send inquiry" here.
 
 export const sponsorshipHero = {
-  eyebrow: "Sponsorship",
   // The headline is two lines; the second ("WATFLIGHT") is blue in the design.
   titleLines: ["PARTNER WITH", "WATFLIGHT"] as const,
   intro:
-    "Help shape the next generation of sustainable aerospace. Your support enables student-led development of hydrogen-electric aircraft while giving your organization access to top engineering talent and meaningful collaboration opportunities.",
+    "Help shape more sustainable flight. Your support enables interdisciplinary student research in aerial robotics, while connecting your organization with University of Waterloo students and opportunities to collaborate.",
   // The design shows a white "BECOME A PARTNER →" button; its destination is not stated, so it goes to
   // the page's own inquiry form (an assumption recorded in the notes).
   action: { label: "Become a partner", href: "#contact" },
@@ -34,7 +33,7 @@ export const sponsorshipWhy = {
       icon: "users",
       title: "Access to Top Talent",
       description:
-        "Connect with highly motivated Waterloo engineering students with hands-on experience across real aerospace systems.",
+        "Connect with Waterloo students from engineering, mathematics and other departments who are working on aircraft hands-on.",
     },
     {
       icon: "bulb",
@@ -107,7 +106,7 @@ export type ContactField = {
 // through the site; the address underneath remains available as a secondary contact path.
 export const sponsorshipContact = {
   id: "contact",
-  // No eyebrow or other metadata label above the title (owner's review). The title is one string and
+  // No label above the title (owner's review). The title is one string and
   // wraps naturally across the available width.
   title: "LET’S BUILD SOMETHING TOGETHER.",
   description:

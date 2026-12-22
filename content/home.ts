@@ -2,8 +2,8 @@
 //
 // Copy follows the approved Home frame with the approved spelling and grammar fixes applied
 // (what's, interdisciplinary, hands-on, low-emission, real-world). Decisions applied:
-//  - the project is the Hydrogen-Electric UAV Program, described only with the summary already
-//    retrieved from the Current Project frame (333:496);
+//  - the project card names the two development efforts, GV-00 and GV-01 (owner, 2026-12-21; see
+//    content/projects.ts for what may be said about them);
 //  - no coordinate block, no lorem ipsum, no "Project Name", no Sponsor Package button;
 //  - the hero's top-right "PROJECT NAME / DESCRIPTION / EST. 2025" label is omitted (placeholder
 //    text and an unverified date);
@@ -20,28 +20,31 @@ export type HomeAction = {
 
 export const hero = {
   title: "BUILDING THE FUTURE OF AEROSPACE",
-  intro:
-    "WATFlight is a student-run design team at the University of Waterloo designing, building and flying innovative aerospace systems.",
+  // Identity only (owner, 2026-12-21): the hero no longer describes a project. Source: Notion, Teamspace Home.
+  intro: "WATFlight is a University of Waterloo student design team advancing sustainable aviation.",
   actions: [
     { label: "Join WATFlight", href: "/join", variant: "light" },
     { label: "Contact us", href: "/sponsorship#contact", variant: "dark" },
   ] satisfies HomeAction[],
-  imageAlt: "A WATFlight aircraft on a dark, reflective floor.",
+  // Concept artwork (see `HOME-HERO` in content/assets.ts), not a photograph and not verified as the built
+  // aircraft, and the alt text says so. The picture carries no markings.
+  imageAlt:
+    "Concept artwork: a dark grey unmanned aircraft with twin tail booms and a rear propeller flying over a mountain valley with winding lakes under a cloudy evening sky, with a thin route line across the terrain.",
 };
 
 export const mission = {
   title: "our mission",
-  body: "We design, build and test innovative aerospace systems that push boundaries of what’s possible. Through hands-on experience, interdisciplinary collaboration and a passion for flight, we develop the next generation of engineers, leaders and innovators.",
+  // Source: Notion, Teamspace Home, "Our Mission" (read 2026-12-21).
+  body: "WATFlight brings together University of Waterloo students from engineering, mathematics and other departments to advance sustainable aviation through aerial robotics research. Every subteam works toward one goal: longer, smarter and more energy-efficient flight.",
   link: { label: "More about us", href: "/about" },
 };
 
 export const project = {
   title: "what we are building",
-  cardTitle: "Hydrogen-Electric UAV Program",
-  // Summary taken from the Current Project frame (333:496), with the approved "low-emission" fix.
+  cardTitle: "GV-00 and GV-01",
   cardBody:
-    "We are developing a hydrogen-electric unmanned aerial vehicle designed for long-endurance, low-emission flight through autonomous operation.",
-  action: { label: "Learn more about the project", href: "/projects", variant: "light" } satisfies HomeAction,
+    "Two separate UAV development efforts: GV-00, powered by a lithium battery, and GV-01, a fuel-cell electric aircraft.",
+  action: { label: "Explore our projects", href: "/projects", variant: "light" } satisfies HomeAction,
   // The picture is illustrative (see `HOME-PROJECT` in content/assets.ts), and the alt text says so.
   imageAlt:
     "Illustrative image of a white high-wing unmanned aircraft with a carbon-fiber nose and a two-blade propeller, parked in a dark hangar.",
@@ -87,7 +90,7 @@ export const sponsors = {
 
 export const partner = {
   title: "partner with us",
-  body: "Support a student-driven team advancing innovative aerospace systems. Partner with WATFlight to invest in talent, technology and real-world impact.",
+  body: "Support a student team researching aerial robotics and more sustainable flight. Partner with WATFlight to invest in students, technology and hands-on engineering.",
   action: { label: "Explore sponsorship", href: "/sponsorship", variant: "light" } satisfies HomeAction,
   exchange: [
     {
@@ -113,11 +116,12 @@ export const partner = {
 export const joinBand = {
   id: "home-join",
   lead: "JOIN",
-  wordmarkSrc: "/images/brand/watflight-wordmark-dark.svg",
+  // The supplied full logo, ink version for the cream band (see components/ui/logo.tsx for provenance).
+  wordmarkSrc: "/images/brand/watflight-logo-dark.svg",
   wordmarkAlt: "WATFlight",
   subtitle: "BUILD THE FUTURE OF AEROSPACE.",
   description:
-    "Join a multidisciplinary team designing, building, and testing real aerospace systems at the University of Waterloo.",
+    "Join an interdisciplinary student team working on aerial robotics and sustainable aviation at the University of Waterloo.",
   actions: [
     { label: "Join WATFlight", href: "/join", variant: "dark" },
     { label: "Explore our teams", href: "/about#leadership", variant: "outline" },

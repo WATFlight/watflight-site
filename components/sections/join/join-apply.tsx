@@ -1,7 +1,6 @@
 import { PageContainer } from "@/components/ui/page-container";
 import { cn } from "@/lib/cn";
 import { JoinApplicationForm } from "@/components/sections/join/join-application-form";
-import { JoinEyebrow } from "@/components/sections/join/join-eyebrow";
 import { ApplyGlyph } from "@/components/sections/join/join-icons";
 import { sectionTitleClass, stepTitleClass } from "@/components/sections/join/styles";
 import { joinApply } from "@/content/join";
@@ -29,7 +28,7 @@ function Chevron({ className, ...props }: { className?: string; "data-draw-end"?
 }
 
 /**
- * How to apply (frame 344:1128, 1440px reference): the eyebrow, title and one sentence, then the application
+ * How to apply (frame 344:1128, 1440px reference): the title and one sentence, then the application
  * process as a real ordered list of three steps (Prepare Your Resume, Submit Your Application, Wait to Hear From Us),
  * each a very light numeral and a line icon, a title and a description, and the application form beneath
  * them. Numerals, icons and the arrows between steps are live elements; the numerals, icons
@@ -45,18 +44,18 @@ export function JoinApply() {
 
   return (
     <section id={joinApply.id} aria-labelledby="join-apply-heading">
-      <PageContainer className="py-14 md:py-16 xl:pt-[55px] xl:pb-[38px]">
-        <JoinEyebrow>{joinApply.eyebrow}</JoinEyebrow>
-        <h2 id="join-apply-heading" data-reveal="" className={cn(sectionTitleClass, "mt-4 text-ink")}>
+      <PageContainer className="py-16 md:py-20 xl:py-24">
+        {/* Centred like the steps and the form under it, so the whole section reads down one axis. */}
+        <h2 id="join-apply-heading" data-reveal="" className={cn(sectionTitleClass, "text-center text-ink")}>
           {joinApply.title}
         </h2>
-        <p data-reveal="" className="type-body-lg mt-4 text-ink">
+        <p data-reveal="" className="type-body-lg mt-4 text-center text-balance text-ink-2">
           {joinApply.description}
         </p>
 
         {/* Motion (app/motion.css): the connector is drawn by scroll progress and each step comes online as it
             reaches it (data-progress / data-draw / data-at). Everything is plain content without it. */}
-        <div data-progress="" className="relative mt-10 md:mt-8 xl:mt-7">
+        <div data-progress="" className="relative mt-12 md:mt-14">
           {/* Decorative vertical line and chevron through the steps (below 768px). */}
           <span
             aria-hidden="true"
@@ -113,7 +112,7 @@ export function JoinApply() {
           </ol>
         </div>
 
-        <div data-reveal="" className="mt-12 md:mt-14">
+        <div data-reveal="" className="mt-14 md:mt-16">
           <JoinApplicationForm />
         </div>
       </PageContainer>

@@ -5,8 +5,7 @@ import { projectCta } from "@/content/projects";
 /**
  * Bottom call-to-action (frame 333:496): the shared cream band between its two rule stacks, at this
  * frame's size (466px of cream from 1280px, content centered), not Home's full-viewport Join band.
- * The gaps are the frame's: 65px from the title to the paragraph and 32px from the paragraph to the
- * button. The band marks itself `data-header-theme="light"`, so the sticky header turns light only
+ * The gaps inside the band are the shared ones. The band marks itself `data-header-theme="light"`, so the sticky header turns light only
  * while it overlaps the band.
  */
 export function ProjectCta() {
@@ -15,8 +14,6 @@ export function ProjectCta() {
       id={projectCta.id}
       title={projectCta.title}
       description={projectCta.description}
-      descriptionGap="65px"
-      actionsGap="32px"
       contentClassName="xl:min-h-[466px] xl:py-0"
       titleClassName="text-balance"
     >

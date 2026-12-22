@@ -19,8 +19,8 @@ const linkClasses =
  * floating as a short fragment.
  *
  * Top boundary: one 1px full-width #2B2B2B rule (`.site-footer__top-rule`) sits on the footer's top edge,
- * taken out of the flow (absolute, so the footer's content is exactly where it was) and drawn under the
- * grid rails' layer, so it meets the vertical rails and the divider below. Pages that end in the cream
+ * taken out of the flow (absolute, so the footer's content is exactly where it was), so it meets the divider
+ * below. Pages that end in the cream
  * call-to-action band (Home, About, Current Project) already end in that band's own rule stack, so there
  * the rule is hidden to avoid a doubled line (see "Footer top rule" in app/globals.css): every page has
  * exactly one boundary line.

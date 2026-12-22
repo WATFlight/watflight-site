@@ -18,7 +18,7 @@ const navLinkClass =
 /**
  * Article page (`/news/[slug]`), a reusable editorial template (layout reference: an owner-supplied light-theme
  * article page, used for structure and spacing only; the page keeps the site's dark theme, Bunken faces, shared
- * header and footer and rails; see docs/rebuild-notes.md, "News & Blog page"). From the top:
+ * header and footer; see docs/rebuild-notes.md, "News & Blog page"). From the top:
  *  1. a breadcrumb "News / [title]" (`nav` + `ol`; "News" links to /news, the title is plain text and wraps);
  *  2. the editorial header: category and date with the visible "SAMPLE ARTICLE" label, then the `h1` at the left
  *     and the summary (deck) at the right with the one sample notice under it from 1024px, stacked below;
@@ -29,7 +29,7 @@ const navLinkClass =
  *     (stacked on narrow screens). The last article has no "Next update" link.
  * The figure with its caption, the body and the navigation share ONE centered shell (`articleShellClass`: 1040px
  * at most below 1600px, 1120px at most from 1600px, the whole content width below that), so their left and right
- * edges line up and the page does not stretch to the full distance between the rails; the header keeps the full
+ * edges line up and the page does not stretch to the full content width; the header keeps the full
  * content width. Paragraphs keep the shell's width so lists, figures and callouts line up with them.
  * Nothing is sticky, so nothing can overlap the shared sticky header. The picture is an illustrative
  * AI-generated image (see the notes); while `newsSampleMode` is on the label and the notice show.

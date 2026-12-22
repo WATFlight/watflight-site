@@ -16,7 +16,7 @@ type FramedPhotoProps = {
 const bracket = "pointer-events-none absolute z-[3] size-5 border-blue md:size-[30px]";
 
 /**
- * A photograph in the design's corner-bracket frame. The page's grid rails still draw over it.
+ * A photograph in the design's corner-bracket frame.
  * Motion (app/motion.css): the picture develops and the four brackets lock in from just outside their
  * corners. The hero (`priority`) plays on first paint with the calibration sweep; the other frame plays
  * once as it scrolls into view.

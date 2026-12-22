@@ -13,7 +13,6 @@
 import type { AssetSlotId } from "@/content/assets";
 
 export const joinHero = {
-  eyebrow: "JOIN OUR TEAM",
   title: "JOIN THE TEAM.",
   intro: [
     "WATFlight brings together students from different technical disciplines to design, build, and test sustainable aerospace systems.",
@@ -29,7 +28,6 @@ export const joinHero = {
     alt: "Illustrative image of three people working on a carbon-fiber wing section at a workshop bench, one measuring it with a caliper.",
   },
 } satisfies {
-  eyebrow: string;
   title: string;
   intro: readonly string[];
   apply: { label: string; href: string };
@@ -110,7 +108,6 @@ export type ApplyIcon = "document" | "mail" | "people";
 
 export const joinApply = {
   id: "how-to-apply",
-  eyebrow: "GET STARTED",
   title: "HOW TO APPLY.",
   description: "Follow the steps below to apply to WATFlight.",
   steps: [
@@ -162,9 +159,8 @@ export const joinApply = {
 };
 
 export const joinProjectCta = {
-  eyebrow: "INTERESTED IN THE PROJECT?",
   title: "WANT TO LEARN MORE ABOUT WHAT YOU’D BE WORKING ON?",
-  action: { label: "EXPLORE THE CURRENT PROJECT", href: "/projects" },
+  action: { label: "EXPLORE OUR PROJECTS", href: "/projects" },
   image: {
     slot: "JOIN-CTA",
     alt: "Illustrative image of a white aircraft fuselage and carbon-fiber wing root resting on a workbench in a dim workshop.",

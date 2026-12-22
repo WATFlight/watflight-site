@@ -8,15 +8,12 @@ const heroOverlay = "[background-image:linear-gradient(90deg,#000_0%,rgba(0,0,0,
 
 /**
  * About hero (frame 262:80, 1440px reference). The header rule is at y=74 and the hero's bottom rule
- * at y=652, so the section is 578px tall at 1280px and up. The headline starts 182px below the
- * header, set on two lines ("ABOUT" / "WATFLIGHT"), and the photo is 729x397, 112px below the
- * header with its right edge on the right grid rail (the section is capped to the 1440px frame like
- * the rails). The last 10 to 40px of the paragraph run over the photo's black left edge, as in the
- * comp.
+ * at y=652, so the section is 578px tall at 1280px and up. The headline is set on two lines
+ * ("ABOUT" / "WATFLIGHT") and the photo sits at the right, 112px below the header, ending on the
+ * right page margin (the section is capped to the 1440px frame). The paragraph stops short of the photo.
  *
  * The photo always keeps the slot's 729:397 ratio, so the frame's centered `object-fit: cover` crop
  * is identical at every width. Below 1280px it stacks under the copy inside the page margins.
- * The vertical rails (z-grid layer) draw over it.
  */
 export function AboutHero() {
   return (
@@ -35,14 +32,14 @@ export function AboutHero() {
             ))}
             motion="enter"
           />
-          <p data-enter="rise" data-step="2" className="type-body-lg text-ink-2">
+          <p data-enter="rise" data-step="2" className="type-body-lg max-w-[540px] text-pretty text-ink-2">
             {aboutHero.intro}
           </p>
         </div>
       </PageContainer>
 
       <div className="relative z-0 mx-auto mt-10 w-full max-w-[1440px] px-5 pb-12 md:mt-12 md:px-8 md:pb-16 lg:px-12 xl:absolute xl:top-[112px] xl:left-1/2 xl:mt-0 xl:-translate-x-1/2 xl:p-0">
-        <div className="xl:absolute xl:top-0 xl:right-[var(--rail-inset)] xl:w-[50.625%]">
+        <div className="xl:absolute xl:top-0 xl:right-16 xl:w-[49.65%]">
           <MediaFrame
             slot="ABOUT-HERO"
             alt={aboutHero.imageAlt}

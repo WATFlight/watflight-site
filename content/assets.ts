@@ -9,7 +9,7 @@
 // exports of their flattened bodies.
 
 export type AssetSlot = {
-  /** Public path (for example `/images/home/hero-aircraft.png`), or `null` while the asset is missing. */
+  /** Public path (for example `/images/home/hero-uav-valley-concept.png`), or `null` while the asset is missing. */
   path: string | null;
   /** Aspect-ratio basis: the slot size in the 1440px Figma frame (or the source size where noted). */
   width: number;
@@ -26,7 +26,12 @@ const slot = (width: number, height: number, path: string | null, note?: string)
 
 export const assetSlots = {
   // Home 262:79
-  "HOME-HERO": slot(1440, 810, "/images/home/hero-aircraft.png", "Layer 'image 10'. Left and right black gradients are applied in CSS."),
+  "HOME-HERO": slot(
+    1672,
+    941,
+    "/images/home/hero-uav-valley-concept.png",
+    "CONCEPT ARTWORK (team-supplied 2026-12-21, home-hero-expanded-concept.png, copied unmodified): a dark grey twin-boom pusher-propeller UAV over a mountain valley with lakes under a cloudy evening sky, a thin route line and node, and a teal terrain mesh at the left. Native size 1672x941, 8-bit RGB PNG, no markings. Not verified as the built or an approved aircraft, so the alt text calls it concept artwork. Drawn with object-fit: cover, anchored right (home-hero.tsx), full width up to 1920 CSS px, so on a 1x display it is enlarged only in windows wider than 1672px (1.15x at 1920) or tall enough to crop its sides (at most about 1.15x). On 2x displays it is enlarged about 1.8x at 1440 and 2.3x at 1920 and looks soft: a crisp 2x hero needs an original of this exact picture about 3344px wide (3840x2160 recommended).",
+  ),
   "HOME-GLOBE": slot(993, 397, "/images/home/earth-horizon.png", "Layer 'GLOBE'. Top and left fades are applied in CSS."),
   "HOME-PROJECT": slot(
     760,
@@ -58,10 +63,10 @@ export const assetSlots = {
 
   // Current Project 333:496
   "PROJ-HERO": slot(
-    1260,
-    420,
-    "/images/projects/hydrogen-electric-uav-hero.png",
-    "Layer 'image 27' (2172x724 PNG with transparency, same 3:1 ratio as the slot). A black-to-transparent top-to-bottom gradient is applied in CSS over it. Not the Home project image (a different layer: Home's is 692x290 'Screenshot 2026-10-28 at 9.25.59 PM 1'). Provenance unverified: the picture looks illustrative.",
+    2172,
+    724,
+    "/images/projects/uav-model-concept.png",
+    "CONCEPT ARTWORK (team-supplied 2026-12-21, uav-model-dark-concept.png, copied unmodified): the same twin-boom pusher-propeller UAV design on its own, no scene. Native size 2172x724 (3:1), 8-bit RGB PNG with a near-black ground (levels 0 to 4) that is not exactly the page's #050505; project-hero.tsx composites it with mix-blend-mode: lighten so the ground becomes the page colour and no rectangle shows. Do not use uav-isolated-model-draft.png (its transparent edges have artefacts). Not verified as the built or an approved aircraft. Shown up to 1312 CSS px wide, so it is crisp at 1x and about 1.2x enlarged at that width on 2x displays.",
   ),
   "PROJ-COMP-1": slot(
     161,
@@ -85,7 +90,7 @@ export const assetSlots = {
     181,
     68,
     "/images/projects/component-uav-platform.png",
-    "Layer 'image 31' (128x48 PNG), the render beside 'UAV Platform'. The frame sizes it 181 wide at a 128:48 ratio.",
+    "CONCEPT ARTWORK: a 362x136 (2x) reduction of the standalone UAV model (see PROJ-HERO): the whole aircraft (source x=60 y=70 w=2064 h=548) scaled uniformly to 354 wide and centred on #050505. Replaces Figma layer 'image 31', a small render of an earlier, different aircraft. The three other component renders are unchanged.",
   ),
   // The roadmap's four illustrations: original SVG artwork (vector paths and strokes, no embedded raster, no
   // external resource), redrawn as crisp, scalable replacements for the four blurry raster crops that the

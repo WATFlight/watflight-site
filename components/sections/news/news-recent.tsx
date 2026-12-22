@@ -5,7 +5,7 @@ import { newsRecent } from "@/content/news";
 import { cn } from "@/lib/cn";
 
 /**
- * Recent updates (frame 344:1129): a short blue rule (decorative), the `h2` and a list of two story cards (the
+ * Recent updates (frame 344:1129): the `h2` and a list of two story cards (the
  * frame's other two were removed from this milestone). Two columns from 768px (28px apart; card heights follow
  * their content, equal across the row), one column below. Each card is one link to its article page. The
  * frame's "VIEW ALL NEWS" link is not drawn: every available story is already shown and the site has no separate
@@ -14,9 +14,8 @@ import { cn } from "@/lib/cn";
 export function NewsRecent() {
   return (
     <section aria-labelledby="news-recent-heading">
-      <PageContainer className="py-14 md:py-16 xl:pt-[84px] xl:pb-12">
-        <span aria-hidden="true" data-reveal="rule" className="block h-0.5 w-10 bg-blue" />
-        <h2 id="news-recent-heading" data-reveal="" className={cn(sectionTitleClass, "mt-5 text-ink")}>
+      <PageContainer className="py-16 md:py-20 xl:py-24">
+        <h2 id="news-recent-heading" data-reveal="" className={cn(sectionTitleClass, "text-ink")}>
           {newsRecent.title}
         </h2>
         <ul role="list" className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-7">

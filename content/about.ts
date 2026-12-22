@@ -13,10 +13,9 @@ export type AboutAction = {
 export const aboutHero = {
   /** One h1, set on two lines as in the frame. The lines are joined with a space for assistive technology. */
   titleLines: ["ABOUT", "WATFLIGHT"],
-  // Figma: "...University of Waterloo design, simulating, building, and flight-testing ... unscrewed
-  // aircraft systems." Corrected to "designing" and "unmanned" (owner-approved).
+  // Source: Notion, Teamspace Home, "Our Mission" (read 2026-12-21), and the owner's brief ("research-focused").
   intro:
-    "WATFlight is a student-led engineering design team at the University of Waterloo designing, simulating, building, and flight-testing sustainable and autonomous unmanned aircraft systems.",
+    "WATFlight is a research-focused student design team at the University of Waterloo, bringing together students from engineering, mathematics and other departments to advance sustainable aviation through aerial robotics research.",
   // The picture is illustrative (see `ABOUT-HERO` in content/assets.ts), and the alt text says so.
   imageAlt:
     "Illustrative image of a small carbon-fiber aircraft with an open avionics bay on a workbench, a hand adjusting its nose with a screwdriver beside electronics test equipment.",
@@ -32,9 +31,9 @@ export type JourneyStage = {
 export const journey = {
   // The SC cut draws lowercase as small caps, so the source text stays lowercase (as on Home).
   title: "our journey",
-  // Exact Figma text, which has no terminal period.
+  // Source: Notion, Teamspace Home: the three sustainability pillars.
   intro:
-    "We empower students to apply engineering, creativity, and collaboration to develop autonomous aircraft systems that address real-world challenges in sustainable aviation",
+    "Sustainability is at the core of our work, in three parts: environmental, economic and social sustainability in aviation.",
   stages: [
     { label: "2025", title: "Founded", description: "WATFlight is established at the University of Waterloo" },
     {
@@ -102,20 +101,20 @@ export const subteams = {
   items: [
     {
       name: "Mechanical",
-      description: "Airframe aerodynamics, composite carbon-fiber manufacturing and structural test validation.",
+      description: "Airframe, aerodynamics and fabrication: aerodynamic surfaces and lightweight structures.",
       icon: { src: "/images/about/subteam-mechanical-wrench.svg", size: 30 },
       descriptionMaxWidth: 352,
     },
     {
       name: "Electrical",
-      // Figma: "Custom PBC avionics"; corrected to PCB (printed circuit board).
-      description: "Custom PCB avionics, power distribution, battery management, and RF telemetry systems.",
+      // Subteam scopes: Notion, Teamspace Home, "Four Disciplines, One Aircraft" (read 2026-12-21).
+      description: "Avionics, sensors and power systems: power distribution, wiring and flight-computer integration.",
       icon: { src: "/images/about/subteam-electrical-circuit-board.svg", size: 24 },
       descriptionMaxWidth: 379,
     },
     {
       name: "Software",
-      description: "Autonomous flight control algorithms, vehicle state estimation and ground station telemetry.",
+      description: "Weather intelligence, MAVLink and software-in-the-loop simulation, working toward autonomous thermal soaring.",
       icon: { src: "/images/about/subteam-software-code-brackets.svg", size: 22 },
       descriptionMaxWidth: 352,
     },
@@ -147,7 +146,7 @@ export const facultyAdvisory = {
 export const aboutCta = {
   id: "about-cta",
   title: "Explore what we’re building",
-  description: "Learn more about our aircraft architecture or apply to join our engineering cohort.",
+  description: "See the aircraft we are developing, or apply to join the team.",
   actions: [
     { label: "Explore projects", href: "/projects", variant: "dark" },
     { label: "Join WATFlight", href: "/join", variant: "outline" },

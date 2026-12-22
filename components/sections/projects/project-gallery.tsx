@@ -22,7 +22,7 @@ const layout = [
  * `imageClassName` positions picture 1, whose frame changes ratio on tablets.
  *
  * Tablet (768 to 1279px): two even columns, the wide pair first with a shared ratio, then the tall pair.
- * Phone: one column, each picture at its own frame ratio. The rails draw over the pictures.
+ * Phone: one column, each picture at its own frame ratio.
  */
 export function ProjectGallery() {
   return (

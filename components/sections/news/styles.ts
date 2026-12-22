@@ -40,7 +40,7 @@ export const articleBodyClass = "text-[17px] leading-[27px] text-ink/80 md:text-
  */
 export const articleShellClass = "mx-auto w-full max-w-[1040px] min-[1600px]:max-w-[1120px]";
 
-/** `sizes` for pictures inside the shell, so browsers request the shell width and not the full rail width. */
+/** `sizes` for pictures inside the shell, so browsers request the shell width and not the full page width. */
 export const articleImageSizes =
   "(min-width: 1600px) 1120px, (min-width: 1136px) 1040px, (min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)";
 

@@ -11,18 +11,19 @@ export const navLinks = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/sponsorship", label: "Sponsorship" },
-  { href: "/news", label: "News" },
 ] as const;
 
 export const joinCta = { href: "/join", label: "Join WATFlight" } as const;
 
-/** Footer "Navigation" column. Figma reads "New & Blog"; corrected to "News & Blog" (decision D10). */
+/**
+ * Footer "Navigation" column. News is left out of both navigations while its stories are samples (owner,
+ * 2026-12-21); the /news routes still exist and stay noindex.
+ */
 export const footerNavLinks = [
   { href: "/about", label: "About Us" },
-  { href: "/projects", label: "Current Project" },
+  { href: "/projects", label: "Projects" },
   { href: "/sponsorship", label: "Sponsorship" },
   { href: "/join", label: "Join WATFlight" },
-  { href: "/news", label: "News & Blog" },
 ] as const;
 
 export const contact = {

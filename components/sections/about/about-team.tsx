@@ -24,11 +24,11 @@ export function AboutTeam() {
       aria-labelledby="about-team-heading"
       className="scroll-mt-[calc(var(--header-height)+48px)]"
     >
-      <PageContainer className="pb-16 md:pb-20 xl:pb-[82px]">
+      <PageContainer>
         <SectionHeading id="about-team-heading" title={team.title} />
         <ul
           role="list"
-          className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-10 md:mt-10 md:gap-x-6 md:gap-y-12 xl:mt-[42px] xl:flex-nowrap xl:gap-x-8"
+          className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-10 md:mt-10 md:gap-x-6 md:gap-y-12 xl:mt-12 xl:flex-nowrap xl:gap-x-8"
         >
           {team.members.map((member) => (
             <li

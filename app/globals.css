@@ -60,11 +60,10 @@
 @utility type-display-hero {
   font-family: var(--font-display-sc);
   font-weight: 500;
-  /* 40px from about 387px up. Below that the longest word ("AEROSPACE", 8.18em wide in this face)
-     would run past the 20px page margins, so the size follows the viewport (viewport minus the
-     margins and a 15px classic scrollbar): 31.9px at 320px, 38.6px at 375px. Line height keeps
-     the 1.1 ratio. */
-  --hero-fs: min(2.5rem, calc((100vw - 55px) / 8.3));
+  /* Phones: sized so "BUILDING THE" (9.28em wide in this face) fits between the 20px page margins,
+     which keeps the headline to three lines with no word left alone: 29.7px at 320px, 35.6px at
+     375px, and 40px from about 416px up. Line height keeps the 1.1 ratio. */
+  --hero-fs: min(2.5rem, calc((100vw - 42px) / 9.35));
   font-size: var(--hero-fs);
   line-height: calc(var(--hero-fs) * 1.1);
   letter-spacing: 0;
@@ -229,19 +228,12 @@
 }
 
 /* ==========================================================================
-   Layout tokens and stacking layers
-
-   The technical grid is a FOREGROUND framing system: vertical rails sit above photographs and
-   graphics, the header sits above the rails, and everything stays interactive because the rails
-   are pointer-events: none. Layers, lowest to highest (all inside the root `isolate` wrapper):
+   Layout tokens and stacking layers, lowest to highest (all inside the root `isolate` wrapper):
 
      z-content (10)  <footer>, and the horizontal <Rule>s in <main>, which paint above the positioned
                      image sections they sit between. <main> itself is deliberately NOT a stacking
                      context. Image sections are `isolate`, so their inner z-0 / z-10 values never
                      leak out.
-     z-grid    (20)  GridRails: decorative, aria-hidden, pointer-events: none, above photographs,
-                     graphics, logos and every section background, including the Home sponsors &
-                     partners panel (which has no layer of its own, so the rails cross it unbroken).
      z-header  (40)  Sticky header, themed dark or light (see `.site-header` below). Its mobile menu
                      panel lives in the header's own stacking context, so it needs no separate layer.
      z-skip   (100)  Skip link, visible on keyboard focus only.
@@ -249,36 +241,30 @@
 :root {
   /* Sticky header: 73px of content plus the 1px bottom rule (Figma draws the rule at y=74). */
   --header-height: 74px;
-  /* Distance of each vertical rail from the viewport edge (or from the 1440px frame edge on wider
-     screens). Always smaller than the page margin (20 / 32 / 48 / 64px) so content sits between
-     the rails with a gap. */
-  --rail-inset: 8px;
+  /* The side margin PageContainer applies, for things positioned outside it. */
+  --page-margin: 20px;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --rail-inset: 14px;
+    --page-margin: 32px;
   }
 }
 
 @media (min-width: 64rem) {
   :root {
-    --rail-inset: 28px;
+    --page-margin: 48px;
   }
 }
 
 @media (min-width: 80rem) {
   :root {
-    --rail-inset: 50px;
+    --page-margin: 64px;
   }
 }
 
 @utility z-content {
   z-index: 10;
-}
-
-@utility z-grid {
-  z-index: 20;
 }
 
 @utility z-header {

@@ -14,7 +14,7 @@ import { FrameBrackets } from "@/components/ui/frame-brackets";
  */
 export function HomeProject() {
   return (
-    <section aria-labelledby="home-project-heading" className="pt-12 pb-12 xl:pb-[47px]">
+    <section aria-labelledby="home-project-heading" className="pt-16 pb-12 md:pt-20 xl:pt-24 xl:pb-16">
       <PageContainer>
         <SectionHeading id="home-project-heading" title={project.title} />
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-5 xl:mt-12 xl:grid-cols-[760fr_533fr] xl:gap-[19px]">
@@ -34,7 +34,7 @@ export function HomeProject() {
           <SurfaceCard
             as="article"
             data-reveal=""
-            className="flex min-w-0 flex-col items-start gap-6 px-5 py-6 sm:px-7 sm:py-[33px]"
+            className="flex min-w-0 flex-col items-start justify-center gap-6 px-5 py-7 sm:px-8 sm:py-10"
           >
             <h3 className="type-h2 text-ink">{project.cardTitle}</h3>
             <p className="type-body text-ink-2">{project.cardBody}</p>
