@@ -58,6 +58,22 @@ Not used from the Home frame: `image 21`, the `bxs:download` icon (no Sponsor Pa
 
 - **Sponsor logo `image 21` stays hidden** (319:324): an unnamed 72x72 red circuit-tree mark. It resembles the Psycraft logo (now shown, taken from Psycraft's own site), but its file was not kept, so it could not be compared. Every other logo in the Home frame is shown.
 
+## Sponsor roster (current, 2026-12-29)
+
+The list and its support types come from the owner's sponsorship tracker: only Active entries are shown. `content/sponsors.ts` holds the 27 entries with each logo's source. This replaces the 23-entry list in the inventory below, which records the earlier design.
+
+| Support type | Organizations |
+|---|---|
+| Sponsors (2) | MSAM, MKS Servo |
+| Software support (6) | Siemens, Kenesto, Dassault Systèmes (SOLIDWORKS), Notion, VibeFlow, Ansys |
+| Partners (19) | WISA, BoardRepo, Simantic, Waterloo Real-time Embedded Systems Lab, Microchip, Fuel Cell and Green Energy Lab, AeroSoc, Psycraft, University of Waterloo, HOMLab, Waterloo Computational Fluid Dynamics Engineering Consulting, Composites Research Group, Fluid Mechanics Research Lab, Xometry, Colony, FibreSeek, T-motor, RoboHub, General Aviation |
+
+New official artwork: BoardRepo (`boardrepo.com`, horizontal lockup SVG), FibreSeek (`fibreseek3d.com/images/logo.svg`), General Aviation (the inline header SVG on `generalaviation.com`), all recoloured to white; Fluid Mechanics Research Lab (the logo on the University of Waterloo MME labs page, cropped to the mark and name, then luminance to alpha).
+
+Text wordmarks, pending artwork: Waterloo Real-time Embedded Systems Lab, HOMLab, Waterloo CFD Engineering Consulting, Composites Research Group (official file only 47px tall) and Xometry.
+
+Home shows one marquee of all 27, sponsors first. The Sponsorship page shows sponsors and software support as still rows and partners as two looping rows. No logo is a link. Third-party consent to the white treatment is still to confirm.
+
 ## Sponsor logo treatment and inventory (owner-directed)
 
 No CSS filter or mask is applied to any logo. Image logos are one-colour white versions in `public/images/home/sponsors/white/`, made once from the untouched source in `public/images/home/sponsors/` by a luminance-to-alpha conversion (`sharp`, not part of the build): per pixel `alpha = original alpha x ((ink - 0.05) / 0.95) ^ gamma`, RGB set to white, trimmed to the artwork and scaled down (never up) to at most three times its display height. `ink` is `1 - luminance` for dark artwork and `luminance` for artwork drawn light on black (Ansys, Colony, VibeFlow, MKS). Two documented per-logo options extend the formula for the owner-supplied files: `inkMax` (the ink density that maps to full opacity, so a flat mid-tone ink is not rendered half transparent) is used for Siemens teal (0.53, which is the ink density of its single colour, so the result is the supplied alpha shape in solid white) and RoboHub (0.62, so purple and gray both reach near-solid white); and `metric: max` (largest RGB channel instead of Rec.709 luminance; identical for neutral pixels) is used for VibeFlow, because luminance would have rendered its saturated red mark at about 40% opacity next to a fully white wordmark. Ink density becomes white opacity, light areas become transparent, existing transparency is kept, so internal lines, lettering, counters and cut-outs survive as tone; nothing is stretched, cropped, redrawn or boxed. SVG sources were rasterised at high resolution first. The owner approved this method.

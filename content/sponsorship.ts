@@ -77,8 +77,9 @@ export const sponsorshipWays = {
 };
 
 export const sponsorshipPartners = {
-  title: "OUR PARTNERS",
-  description: "We are grateful to the organizations that support WATFlight’s engineering and testing.",
+  title: "SPONSORS & PARTNERS",
+  description: "The organizations sponsoring, supporting and partnering with WATFlight.",
+  groups: { sponsor: "Sponsors", software: "Software support", partner: "Partners" },
 };
 
 export type ContactField = {

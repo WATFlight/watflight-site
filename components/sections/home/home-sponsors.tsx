@@ -12,7 +12,7 @@ export function HomeSponsors() {
   return (
     <section aria-labelledby="home-sponsors-heading" className="pt-20 md:pt-28 xl:pt-32">
       <PageContainer>
-        <SectionHeading id="home-sponsors-heading" title={sponsors.title} />
+        <SectionHeading id="home-sponsors-heading" title={sponsors.title} description={sponsors.description} />
       </PageContainer>
 
       <div data-reveal="fade" className="mt-14 md:mt-16 xl:mt-20">

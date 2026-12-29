@@ -76,13 +76,14 @@ export const progressCrops = [
   { slotHeight: 228.84, offsetTop: -8.42, widthPercent: 303.78, leftPercent: -203.78, opacity: 0.6 },
 ] as const;
 
-// The sponsor roster (types, the 23 entries and their provenance) lives in content/sponsors.ts so the
+// The sponsor roster (types, its entries and their provenance) lives in content/sponsors.ts so the
 // Home marquee and the Sponsorship page share one list. These re-exports keep existing imports working.
 export type { SponsorEntry, SponsorImage, SponsorWordmark } from "@/content/sponsors";
 
 /** Sponsors & partners marquee: the shared roster plus the marquee's own settings. */
 export const sponsors = {
   title: "sponsors & partners",
+  description: "Our sponsors, software supporters and partners.",
   logos: sponsorLogos,
   /** One accessible list plus (marqueeCopies - 1) inert, aria-hidden copies; the group is wider than any screen. */
   marqueeCopies: 3,

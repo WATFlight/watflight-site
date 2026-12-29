@@ -505,7 +505,7 @@ main:has(> [data-header-theme="light"]:last-child) + footer .site-footer__top-ru
   }
 }
 
-/* Two-row variant (Sponsorship "Our partners", SponsorMarqueeRows). Both rows are Home's track, only
+/* Two-row variant (Sponsorship "Partners", SponsorMarqueeRows). Both rows are Home's track, only
    stacked: each row has its own group width, so the component sets its duration (--marquee-duration-sm /
    -lg, the same speed as Home) and its start (--marquee-start, a fraction of one loop) on the row. The
    start is a negative animation delay, so the row begins part-way through its loop and the rows never
@@ -576,7 +576,7 @@ main:has(> [data-header-theme="light"]:last-child) + footer .site-footer__top-ru
     display: none;
   }
 
-  /* Two rows: the rows, tracks and groups stop being boxes (`display: contents`), so the 23 real entries
+  /* Two rows: the rows, tracks and groups stop being boxes (`display: contents`), so the real entries
      are the direct children of the one list and wrap together, centered, each exactly once. */
   .sponsor-marquee__rows {
     flex-flow: row wrap;
@@ -591,6 +591,31 @@ main:has(> [data-header-theme="light"]:last-child) + footer .site-footer__top-ru
   .sponsor-marquee__row .sponsor-marquee__track,
   .sponsor-marquee__row .sponsor-marquee__group:not(.sponsor-marquee__group--copy) {
     display: contents;
+  }
+}
+
+/* Still logo rows for the short groups (Sponsorship: sponsors, software support): the marquee's sizes,
+   80% below 768px, wrapping instead of scrolling. */
+.sponsor-still {
+  --logo-scale: 0.8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 3rem;
+  row-gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.sponsor-still__logo {
+  display: block;
+  height: calc(var(--logo-height) * var(--logo-scale));
+  width: calc(var(--logo-height) * var(--logo-scale) * var(--logo-ratio));
+}
+
+@media (min-width: 48rem) {
+  .sponsor-still {
+    --logo-scale: 1;
+    column-gap: 4rem;
   }
 }
 

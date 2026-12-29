@@ -1,43 +1,52 @@
 import { PageContainer } from "@/components/ui/page-container";
 import { cn } from "@/lib/cn";
 import { SponsorMarqueeRows } from "@/components/sections/home/sponsor-marquee-rows";
-import { sponsorMarqueeRows } from "@/content/sponsors";
+import { sponsorMarqueeRows, sponsorsBy } from "@/content/sponsors";
 import { sponsorshipPartners } from "@/content/sponsorship";
+import { SponsorGroup } from "@/components/sections/sponsorship/sponsor-group";
 import { h2Class } from "@/components/sections/sponsorship/styles";
 
 // One accessible entry plus two inert, aria-hidden copies of each row's group, the same count Home uses
-// (each group is about half Home's width, so two copies still cover any screen up to 5,500px wide).
+// (the copies cover any screen up to 4,500px wide).
 const MARQUEE_COPIES = 3;
 
+const groupTitleClass = "type-h4 text-ink";
+
 /**
- * Our partners (frame 340:771, revised after the owner's visual review): the title and one sentence, then
- * two open, full-bleed rows of white logos in Home's sponsor treatment: no enclosing border or box, the
- * page's #050505 background, the same
- * artwork, text fallbacks, sizes, spacing, edge fade, pause control and loading behavior as Home's marquee.
- * Each row loops by itself, both move left at the same speed, and they start at different points in their
- * loops so they never line up into columns. The 23 organizations are split between the rows by a stored,
- * width-balanced assignment (content/sponsors.ts), each in exactly one row, so about twice as many different
- * organizations are on screen at once as in one row. Home's single row is unchanged.
+ * Sponsors and partners, grouped by support type so no organization is shown as something it is not: sponsors
+ * and software support as still rows, partners as two looping rows in Home's marquee treatment (white logos,
+ * edge fade, pause control, reduced-motion fallback). The roster and row assignment live in content/sponsors.ts.
  */
 export function SponsorshipPartners() {
+  const { title, description, groups } = sponsorshipPartners;
+
   return (
     <section aria-labelledby="sponsorship-partners-heading">
       <div className="py-16 md:py-20 xl:py-24">
         <PageContainer>
           <h2 id="sponsorship-partners-heading" data-reveal="" className={cn(h2Class, "text-ink")}>
-            {sponsorshipPartners.title}
+            {title}
           </h2>
           <p data-reveal="" className="type-body-lg mt-4 max-w-[640px] text-pretty text-ink-2">
-            {sponsorshipPartners.description}
+            {description}
           </p>
+
+          {(["sponsor", "software"] as const).map((relationship) => (
+            <div key={relationship} data-reveal="fade" className="mt-12 md:mt-14">
+              <h3 id={`sponsors-${relationship}`} className={groupTitleClass}>
+                {groups[relationship]}
+              </h3>
+              <SponsorGroup entries={sponsorsBy(relationship)} labelledBy={`sponsors-${relationship}`} />
+            </div>
+          ))}
+
+          <h3 id="sponsors-partner" data-reveal="" className={cn(groupTitleClass, "mt-12 md:mt-14")}>
+            {groups.partner}
+          </h3>
         </PageContainer>
 
-        <div data-reveal="fade" className="mt-12 md:mt-14 xl:mt-[56px]">
-          <SponsorMarqueeRows
-            rows={sponsorMarqueeRows}
-            copies={MARQUEE_COPIES}
-            labelledBy="sponsorship-partners-heading"
-          />
+        <div data-reveal="fade" className="mt-8">
+          <SponsorMarqueeRows rows={sponsorMarqueeRows} copies={MARQUEE_COPIES} labelledBy="sponsors-partner" />
         </div>
       </div>
     </section>

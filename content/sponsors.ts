@@ -1,10 +1,9 @@
-// Shared sponsor and partner roster.
+// Shared sponsor, software-support and partner roster.
 //
-// This is the owner-approved list of 23 organizations (in the owner's order) with each entry's accessible
-// name, white-logo artwork and provenance. It was moved verbatim out of content/home.ts so the Home
-// marquee and the Sponsorship page read ONE list instead of two copies; content/home.ts re-exports the
-// types and builds its marquee settings from `sponsorLogos`. Do not edit entries here without updating
-// the inventory in docs/rebuild-notes.md ("Sponsor logo treatment and inventory").
+// The owner's sponsorship tracker is the source of truth: only organizations marked Active there appear, each
+// under the tracker's support type (read 2026-12-29: 27 organizations). Recheck the tracker before editing. Each
+// entry carries its accessible name, white-logo artwork and provenance, and Home and the Sponsorship page read
+// this one list. Keep the inventory in docs/rebuild-notes.md ("Sponsor roster") in step with it.
 
 /** Where a logo or name came from, for the inventory in docs/rebuild-notes.md. */
 type SponsorSource =
@@ -14,11 +13,15 @@ type SponsorSource =
   | { type: "owner-supplied"; note: string }
   | { type: "none"; note: string };
 
+/** The tracker's support type. Only "sponsor" may be presented as a sponsor. */
+export type SponsorRelationship = "sponsor" | "software" | "partner";
+
 type SponsorBase = {
+  relationship: SponsorRelationship;
   /** Full organization name: the logo's alt text, or the visible wordmark text. */
   name: string;
-  /** How the owner's list names it, when it is on the list (null: kept from the earlier approved set). */
-  listedAs: string | null;
+  /** How the tracker names it. */
+  listedAs: string;
   source: SponsorSource;
 };
 
@@ -70,120 +73,17 @@ export type SponsorEntry = SponsorImage | SponsorWordmark;
 const sponsorDir = "/images/home/sponsors/white";
 
 /**
- * The owner's list of 23 organizations, in the owner's order. Figma
- * stores its logos as raster fills ('image N' layers in the Home frame, 262:79); the white versions
- * are made from the untouched originals by a luminance-to-alpha conversion (ink density becomes
- * white opacity, light areas become transparent, existing transparency is kept), so internal detail
- * survives as tone. No CSS filter or mask is applied. Logo files the team supplied directly
- * (`owner-supplied`) are treated as authoritative and go through the same conversion.
+ * Grouped as sponsors, software support, then partners, in the tracker's order. Logos are one-colour white
+ * versions of the untouched source files (luminance to alpha, or white fills for SVG sources); no CSS filter or
+ * mask is applied. Organizations without a logo that can be shown sharply use a text wordmark.
  *
- * 20|20 Laboratory and Fuel Cell Green Energy Lab are one organization: the owner confirmed that the
- * 20|20 Laboratory logo is the Fuel Cell Green Energy Lab's logo, so the two are a single entry
- * (the University of Waterloo's own pages say "Fuel Cell and Green Energy Lab"; the logo reads
- * "20|20 Laboratory for Fuel Cell & Green Energy RD&D"; the owner-specified accessible name carries
- * both, joined by an em dash).
- *
- * Not shown: Figma 'image 21' (319:324), a red circuit-tree mark with no readable name, which looks
- * like the Psycraft logo but could not be compared (its file was not kept).
+ * Fuel Cell Green Energy Lab and 20|20 Laboratory are one organization (confirmed by the owner), so the lab's
+ * logo reads "20|20 Laboratory" and the accessible name carries both.
  */
 export const sponsorLogos = [
   {
     kind: "image",
-    name: "Waterloo Institute for Sustainable Aeronautics (WISA)",
-    listedAs: "Waterloo Institute for Sustainable Aeronautics (WISA)",
-    src: `${sponsorDir}/wisa.png`,
-    sourceFile: "wisa.png",
-    wordmark: "WISA",
-    width: 341,
-    height: 127,
-    displayHeight: 52,
-    source: { type: "figma", layer: "image 18 (315:312)" },
-  },
-  {
-    kind: "image",
-    name: "Simantic",
-    listedAs: "Simantic",
-    src: `${sponsorDir}/simantic.png`,
-    sourceFile: "simantic.png",
-    wordmark: "Simantic",
-    width: 300,
-    height: 64,
-    displayHeight: 32,
-    source: { type: "figma", layer: "image 20 (319:321)" },
-  },
-  {
-    kind: "image",
-    name: "Siemens",
-    listedAs: "Siemens",
-    src: `${sponsorDir}/siemens.png`,
-    sourceFile: "siemens.png",
-    wordmark: "Siemens",
-    width: 573,
-    height: 96,
-    displayHeight: 28,
-    source: { type: "owner-supplied", note: "Attachment 1: teal wordmark on a transparent background." },
-  },
-  {
-    kind: "image",
-    name: "UTSM",
-    listedAs: "UTSM",
-    src: `${sponsorDir}/utsm.png`,
-    sourceFile: "utsm.png",
-    wordmark: "UTSM",
-    width: 353,
-    height: 113,
-    displayHeight: 48,
-    source: { type: "owner-supplied", note: "Attachment 2: black wordmark, blue swoosh and red maple leaf on white." },
-  },
-  {
-    kind: "text",
-    name: "Waterloo Real-time Embedded Systems Lab",
-    listedAs: "Waterloo Real-time Embedded Systems Lab",
-    fontSize: 20,
-    maxWidth: 240,
-    source: {
-      type: "none",
-      note: "University of Waterloo ECE lab (RESL); its pages carry only the Waterloo Engineering wordmark, no lab logo.",
-    },
-  },
-  {
-    kind: "image",
-    name: "Microchip Technology",
-    listedAs: "Microchip",
-    src: `${sponsorDir}/microchip.png`,
-    sourceFile: "microchip.png",
-    wordmark: "Microchip",
-    width: 313,
-    height: 192,
-    displayHeight: 64,
-    source: { type: "figma", layer: "image 23 (319:333)" },
-  },
-  {
-    kind: "image",
-    name: "Fuel Cell and Green Energy Lab — 20|20 Laboratory for Fuel Cell & Green Energy RD&D",
-    listedAs: "Fuel Cell Green Energy Lab (same organization as 20|20 Laboratory, confirmed by the owner)",
-    src: `${sponsorDir}/20-20-laboratory.png`,
-    sourceFile: "20-20-laboratory.png",
-    wordmark: "20|20 Laboratory",
-    width: 197,
-    height: 192,
-    displayHeight: 64,
-    source: { type: "figma", layer: "image 19 (319:318)" },
-  },
-  {
-    kind: "image",
-    name: "Kenesto",
-    listedAs: "Kenesto",
-    src: `${sponsorDir}/kenesto.png`,
-    sourceFile: "kenesto.png",
-    wordmark: "Kenesto",
-    width: 371,
-    height: 126,
-    displayHeight: 42,
-    source: { type: "figma", layer: "image 25 (319:342)" },
-  },
-  {
-    kind: "image",
+    relationship: "sponsor",
     name: "Multi-Scale Additive Manufacturing Lab (MSAM)",
     listedAs: "MSAM",
     src: `${sponsorDir}/msam.png`,
@@ -196,145 +96,7 @@ export const sponsorLogos = [
   },
   {
     kind: "image",
-    name: "AeroSoc, Waterloo Aviation and Aeronautics Society",
-    listedAs: "AeroSoc",
-    src: `${sponsorDir}/aerosoc.png`,
-    sourceFile: "aerosoc.png",
-    wordmark: "AeroSoc",
-    width: 766,
-    height: 138,
-    displayHeight: 46,
-    source: { type: "figma", layer: "image 22 (319:327)" },
-  },
-  {
-    kind: "image",
-    name: "Psycraft",
-    listedAs: "Psycraft",
-    src: `${sponsorDir}/psycraft.png`,
-    sourceFile: "psycraft.svg",
-    wordmark: "Psycraft",
-    width: 133,
-    height: 168,
-    displayHeight: 68,
-    source: { type: "official-site", url: "https://psycraft.ca/logo.svg" },
-  },
-  {
-    kind: "image",
-    name: "University of Waterloo",
-    listedAs: "University of Waterloo",
-    src: `${sponsorDir}/university-of-waterloo.png`,
-    sourceFile: "university-of-waterloo.png",
-    wordmark: "University of Waterloo",
-    width: 559,
-    height: 132,
-    displayHeight: 44,
-    source: { type: "figma", layer: "image 16 (315:297)" },
-  },
-  {
-    kind: "image",
-    name: "Dassault Systèmes (SOLIDWORKS)",
-    listedAs: "Dassault System (Solidworks)",
-    src: `${sponsorDir}/dassault-systemes.png`,
-    sourceFile: "dassault-systemes.svg",
-    wordmark: "Dassault Syst\u00e8mes",
-    width: 393,
-    height: 120,
-    displayHeight: 44,
-    source: { type: "official-site", url: "https://menu.3ds.com/assets/img/logo/3ds-dark.svg" },
-  },
-  {
-    kind: "image",
-    // Official name, confirmed by the owner (the first list wrote "Green Production Group").
-    name: "Greener Production Group",
-    listedAs: "Greener Production Group",
-    src: `${sponsorDir}/greener-production-group.png`,
-    sourceFile: "greener-production-group.png",
-    wordmark: "Greener Production Group",
-    width: 451,
-    height: 240,
-    displayHeight: 72,
-    source: { type: "owner-supplied", note: "Attachment 3: lightbulb terrarium mark and 'Greener Production Group' on white." },
-  },
-  {
-    kind: "text",
-    name: "HOMLab",
-    listedAs: "HOMLab",
-    fontSize: 28,
-    maxWidth: 118,
-    source: { type: "none", note: "Organization not identifiable from the name alone; no official logo verified." },
-  },
-  {
-    kind: "image",
-    // The complete "Made with Notion" badge, not the plain Notion cube that stood here before.
-    name: "Made with Notion",
-    listedAs: "Notion",
-    // The supplied SVG, used exactly as supplied (byte-identical, SHA-256 f1d022a3...78e7) and not a derived
-    // white file: its artwork is already white (cube, wording and outline) on a black badge, so it needs no
-    // conversion and no filter. A brightness/invert filter would turn the whole badge into a blank white
-    // block. SVGs are served as they are (Next does not optimize them); the file has intrinsic 135x60.
-    src: "/images/home/sponsors/made-with-notion-black.svg",
-    sourceFile: "made-with-notion-black.svg",
-    wordmark: "Made with Notion",
-    width: 135,
-    height: 60,
-    // 72px high (162px wide, the badge's own 2.25:1 ratio, nothing stretched) so the "Made with Notion"
-    // wording inside it stays legible; the other logos are 28 to 72px high.
-    displayHeight: 72,
-    source: {
-      type: "owner-supplied",
-      note: "Notion's official 'Made with Notion' badge, black version (made-with-notion-black.svg from the owner's 'Made for:with Notion badge 2' folder), copied unmodified.",
-    },
-  },
-  {
-    kind: "text",
-    name: "Fluid Mechanics Research Lab",
-    listedAs: "Fluid Mechanics Research Lab",
-    fontSize: 22,
-    maxWidth: 220,
-    source: {
-      type: "none",
-      note: "Likely the University of Waterloo's Fluid Mechanics Research Laboratory (unconfirmed); its pages carry only the Waterloo Engineering wordmark, no lab logo.",
-    },
-  },
-  {
-    kind: "image",
-    name: "Colony (YC F26)",
-    listedAs: "Colony (YC F26)",
-    src: `${sponsorDir}/colony.png`,
-    sourceFile: "colony.png",
-    wordmark: "Colony",
-    width: 394,
-    height: 132,
-    displayHeight: 44,
-    source: { type: "owner-supplied", note: "Attachment 4: white 'Colony' wordmark in its own white frame on black." },
-  },
-  {
-    kind: "image",
-    name: "T-MOTOR",
-    listedAs: "T-motor",
-    src: `${sponsorDir}/t-motor.png`,
-    sourceFile: "t-motor.svg",
-    wordmark: "T-MOTOR",
-    width: 581,
-    height: 120,
-    displayHeight: 40,
-    source: { type: "official-site", url: "https://uav-en.tmotor.com/svg/symbol-defs.svg#logo" },
-  },
-  {
-    kind: "image",
-    // The supplied logo shows the VibeFlow mark and wordmark only; the accessible name keeps the SJTU affiliation from the list.
-    name: "SJTU \u2013 VibeFlow",
-    listedAs: "SJTU \u2013 VibeFlow",
-    src: `${sponsorDir}/vibeflow.png`,
-    sourceFile: "vibeflow.png",
-    wordmark: "SJTU \u2013 VibeFlow",
-    width: 604,
-    height: 120,
-    displayHeight: 42,
-    source: { type: "owner-supplied", note: "Attachment 5: red mark and light 'VibeFlow' wordmark on a dark navy background." },
-  },
-  {
-    kind: "image",
+    relationship: "sponsor",
     // The supplied logo reads "MKS"; the list names the organization MKS Servo.
     name: "MKS Servo",
     listedAs: "MKS Servo",
@@ -348,18 +110,81 @@ export const sponsorLogos = [
   },
   {
     kind: "image",
-    name: "RoboHub",
-    listedAs: "RoboHub",
-    src: `${sponsorDir}/robohub.png`,
-    sourceFile: "robohub.png",
-    wordmark: "RoboHub",
-    width: 407,
-    height: 164,
-    displayHeight: 54,
-    source: { type: "owner-supplied", note: "Attachment 7: robot-head mark and 'ROBOHUB' wordmark in purple and gray on white." },
+    relationship: "software",
+    name: "Siemens",
+    listedAs: "Siemens",
+    src: `${sponsorDir}/siemens.png`,
+    sourceFile: "siemens.png",
+    wordmark: "Siemens",
+    width: 573,
+    height: 96,
+    displayHeight: 28,
+    source: { type: "owner-supplied", note: "Attachment 1: teal wordmark on a transparent background." },
   },
   {
     kind: "image",
+    relationship: "software",
+    name: "Kenesto",
+    listedAs: "Kenesto",
+    src: `${sponsorDir}/kenesto.png`,
+    sourceFile: "kenesto.png",
+    wordmark: "Kenesto",
+    width: 371,
+    height: 126,
+    displayHeight: 42,
+    source: { type: "figma", layer: "image 25 (319:342)" },
+  },
+  {
+    kind: "image",
+    relationship: "software",
+    name: "Dassault Systèmes (SOLIDWORKS)",
+    listedAs: "Dassault System (Solidworks)",
+    src: `${sponsorDir}/dassault-systemes.png`,
+    sourceFile: "dassault-systemes.svg",
+    wordmark: "Dassault Syst\u00e8mes",
+    width: 393,
+    height: 120,
+    displayHeight: 44,
+    source: { type: "official-site", url: "https://menu.3ds.com/assets/img/logo/3ds-dark.svg" },
+  },
+  {
+    kind: "image",
+    relationship: "software",
+    // The complete "Made with Notion" badge, not the plain Notion cube that stood here before.
+    name: "Made with Notion",
+    listedAs: "Notion",
+    // The supplied SVG, used exactly as supplied (byte-identical, SHA-256 f1d022a3...78e7) and not a derived
+    // white file: its artwork is already white (cube, wording and outline) on a black badge, so it needs no
+    // conversion and no filter. A brightness/invert filter would turn the whole badge into a blank white
+    // block. SVGs are served as they are (Next does not optimize them); the file has intrinsic 135x60.
+    src: "/images/home/sponsors/made-with-notion-black.svg",
+    sourceFile: "made-with-notion-black.svg",
+    wordmark: "Made with Notion",
+    width: 135,
+    height: 60,
+    // 60px: the file's own height, so the wording stays legible without outweighing the other logos.
+    displayHeight: 60,
+    source: {
+      type: "owner-supplied",
+      note: "Notion's official 'Made with Notion' badge, black version (made-with-notion-black.svg from the owner's 'Made for:with Notion badge 2' folder), copied unmodified.",
+    },
+  },
+  {
+    kind: "image",
+    relationship: "software",
+    name: "VibeFlow",
+    listedAs: "VibeFlow",
+    src: `${sponsorDir}/vibeflow.png`,
+    sourceFile: "vibeflow.png",
+    wordmark: "VibeFlow",
+    width: 604,
+    height: 120,
+    displayHeight: 42,
+    source: { type: "owner-supplied", note: "Attachment 5: red mark and light 'VibeFlow' wordmark on a dark navy background." },
+  },
+  {
+    kind: "image",
+    relationship: "software",
     name: "Ansys",
     listedAs: "Ansys",
     src: `${sponsorDir}/ansys.png`,
@@ -373,55 +198,276 @@ export const sponsorLogos = [
       url: "https://www.ansys.com/content/dam/company/brand/logos/ansys-logos/ansys-logo-black-background.jpg",
     },
   },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "Waterloo Institute for Sustainable Aeronautics (WISA)",
+    listedAs: "Waterloo Institute for Sustainable Aeronautics (WISA)",
+    src: `${sponsorDir}/wisa.png`,
+    sourceFile: "wisa.png",
+    wordmark: "WISA",
+    width: 341,
+    height: 127,
+    displayHeight: 60,
+    source: { type: "figma", layer: "image 18 (315:312)" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "BoardRepo",
+    listedAs: "BoardRepo",
+    src: `${sponsorDir}/boardrepo.png`,
+    sourceFile: "boardrepo.svg",
+    wordmark: "BoardRepo",
+    width: 595,
+    height: 102,
+    displayHeight: 34,
+    source: { type: "official-site", url: "https://boardrepo.com/site/shared/lockup-horizontal-primary.svg" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "Simantic",
+    listedAs: "Simantic",
+    src: `${sponsorDir}/simantic.png`,
+    sourceFile: "simantic.png",
+    wordmark: "Simantic",
+    width: 300,
+    height: 64,
+    displayHeight: 32,
+    source: { type: "figma", layer: "image 20 (319:321)" },
+  },
+  {
+    kind: "text",
+    relationship: "partner",
+    name: "Waterloo Real-time Embedded Systems Lab",
+    listedAs: "Waterloo Real-time Embedded Systems Lab",
+    fontSize: 20,
+    maxWidth: 240,
+    source: {
+      type: "none",
+      note: "University of Waterloo ECE lab (RESL); its pages carry only the Waterloo Engineering wordmark, no lab logo.",
+    },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "Microchip Technology",
+    listedAs: "Microchip",
+    src: `${sponsorDir}/microchip.png`,
+    sourceFile: "microchip.png",
+    wordmark: "Microchip",
+    width: 313,
+    height: 192,
+    displayHeight: 64,
+    source: { type: "figma", layer: "image 23 (319:333)" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "Fuel Cell and Green Energy Lab — 20|20 Laboratory for Fuel Cell & Green Energy RD&D",
+    listedAs: "Fuel Cell Green Energy Lab (same organization as 20|20 Laboratory, confirmed by the owner)",
+    src: `${sponsorDir}/20-20-laboratory.png`,
+    sourceFile: "20-20-laboratory.png",
+    wordmark: "20|20 Laboratory",
+    width: 197,
+    height: 192,
+    displayHeight: 64,
+    source: { type: "figma", layer: "image 19 (319:318)" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "AeroSoc, Waterloo Aviation and Aeronautics Society",
+    listedAs: "AeroSoc",
+    src: `${sponsorDir}/aerosoc.png`,
+    sourceFile: "aerosoc.png",
+    wordmark: "AeroSoc",
+    width: 766,
+    height: 138,
+    displayHeight: 46,
+    source: { type: "figma", layer: "image 22 (319:327)" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "Psycraft",
+    listedAs: "Psycraft",
+    src: `${sponsorDir}/psycraft.png`,
+    sourceFile: "psycraft.svg",
+    wordmark: "Psycraft",
+    width: 133,
+    height: 168,
+    displayHeight: 68,
+    source: { type: "official-site", url: "https://psycraft.ca/logo.svg" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "University of Waterloo",
+    listedAs: "University of Waterloo",
+    src: `${sponsorDir}/university-of-waterloo.png`,
+    sourceFile: "university-of-waterloo.png",
+    wordmark: "University of Waterloo",
+    width: 559,
+    height: 132,
+    displayHeight: 44,
+    source: { type: "figma", layer: "image 16 (315:297)" },
+  },
+  {
+    kind: "text",
+    relationship: "partner",
+    name: "HOMLab",
+    listedAs: "HOMLab",
+    fontSize: 28,
+    maxWidth: 118,
+    source: { type: "none", note: "Organization not identifiable from the name alone; no official logo verified." },
+  },
+  {
+    kind: "text",
+    relationship: "partner",
+    name: "Waterloo Computational Fluid Dynamics Engineering Consulting",
+    listedAs: "Waterloo Computational Fluid Dynamics Engineering Consulting",
+    fontSize: 18,
+    maxWidth: 260,
+    source: { type: "none", note: "No official website or logo found." },
+  },
+  {
+    kind: "text",
+    relationship: "partner",
+    name: "Composites Research Group",
+    listedAs: "Composites Research Group",
+    fontSize: 22,
+    maxWidth: 190,
+    source: { type: "none", note: "University of Waterloo group. The only official logo found is 47px tall, too small to show sharply." },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "Fluid Mechanics Research Lab",
+    listedAs: "Fluid Mechanics Research Lab",
+    src: `${sponsorDir}/fluid-mechanics-research-lab.png`,
+    sourceFile: "fluid-mechanics-research-lab.png",
+    wordmark: "FMRL",
+    width: 801,
+    height: 108,
+    displayHeight: 36,
+    source: { type: "official-site", url: "https://uwaterloo.ca/mechanical-mechatronics-engineering/sites/default/files/uploads/images/fmrl_logo_blue.png" },
+  },
+  {
+    kind: "text",
+    relationship: "partner",
+    name: "Xometry",
+    listedAs: "Xometry",
+    fontSize: 28,
+    maxWidth: 128,
+    source: { type: "none", note: "Official logo pending: the company sites tried refused the request." },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "Colony (YC F26)",
+    listedAs: "Colony (YC F26)",
+    src: `${sponsorDir}/colony.png`,
+    sourceFile: "colony.png",
+    wordmark: "Colony",
+    width: 394,
+    height: 132,
+    displayHeight: 44,
+    source: { type: "owner-supplied", note: "Attachment 4: white 'Colony' wordmark in its own white frame on black." },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "FibreSeek",
+    listedAs: "FibreSeek",
+    src: `${sponsorDir}/fibreseek.png`,
+    sourceFile: "fibreseek.svg",
+    wordmark: "FibreSeek",
+    width: 484,
+    height: 108,
+    displayHeight: 36,
+    source: { type: "official-site", url: "https://www.fibreseek3d.com/images/logo.svg" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "T-MOTOR",
+    listedAs: "T-motor",
+    src: `${sponsorDir}/t-motor.png`,
+    sourceFile: "t-motor.svg",
+    wordmark: "T-MOTOR",
+    width: 581,
+    height: 120,
+    displayHeight: 40,
+    source: { type: "official-site", url: "https://uav-en.tmotor.com/svg/symbol-defs.svg#logo" },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "RoboHub",
+    listedAs: "RoboHub",
+    src: `${sponsorDir}/robohub.png`,
+    sourceFile: "robohub.png",
+    wordmark: "RoboHub",
+    width: 407,
+    height: 164,
+    displayHeight: 54,
+    source: { type: "owner-supplied", note: "Attachment 7: robot-head mark and 'ROBOHUB' wordmark in purple and gray on white." },
+  },
+  {
+    kind: "image",
+    relationship: "partner",
+    name: "General Aviation",
+    listedAs: "General Aviation",
+    src: `${sponsorDir}/general-aviation.png`,
+    sourceFile: "general-aviation.svg",
+    wordmark: "General Aviation",
+    width: 441,
+    height: 114,
+    displayHeight: 46,
+    source: { type: "official-site", url: "https://www.generalaviation.com/ (inline header SVG)" },
+  },
 ] satisfies SponsorEntry[];
 
+/** The entries of one support type, in roster order. */
+export function sponsorsBy(relationship: SponsorRelationship): readonly SponsorEntry[] {
+  return sponsorLogos.filter((entry) => entry.relationship === relationship);
+}
+
 // ---------------------------------------------------------------------------------------------------------
-// Two-row marquee (Sponsorship page: "Our partners"). The rows are an explicit, stored assignment, not
-// computed at render time, so they cannot reshuffle when the roster order or logo sizes are tuned.
-//
-// Every organization is in exactly one row (23 = 11 + 12). The split was chosen from every 12/11 partition
-// of the roster by rendered width (logo or fixed wordmark-box widths plus one 96px gap per item): the rows
-// are 2,846.7px and 2,846.6px at desktop size (20.9px apart at the 80% mobile scale). It was re-balanced
-// when the plain Notion cube (50px wide) became the 162px-wide "Made with Notion" badge; among the 706
-// partitions within half a pixel of equal, it is the one that moves the fewest organizations (5) from the
-// earlier assignment the owner had reviewed, then interleaves the owner's order the most (15 of 22
-// neighbouring entries land in different rows). The five logos at least 60px high split 3 and 2, the three
-// text-only wordmarks 2 and 1. Each row keeps the owner's relative order. `startOffset` is the fraction of
-// one loop the row starts through, so the two rows never line up into columns.
-// Home keeps its single row (`sponsorLogos`, unchanged apart from the badge).
+// Two-row partner marquee (Sponsorship page). The rows are an explicit, stored assignment so they cannot
+// reshuffle when the roster order or logo sizes are tuned. `startOffset` is the fraction of one loop the row
+// starts through, so the two rows never line up into columns.
 // ---------------------------------------------------------------------------------------------------------
 export const sponsorRowAssignment = [
   {
     startOffset: 0,
     names: [
       "Waterloo Institute for Sustainable Aeronautics (WISA)",
-      "Siemens",
-      "Waterloo Real-time Embedded Systems Lab",
-      "Kenesto",
-      "Psycraft",
-      "Dassault Systèmes (SOLIDWORKS)",
-      "Greener Production Group",
-      "Made with Notion",
+      "Simantic",
+      "Microchip Technology",
+      "AeroSoc, Waterloo Aviation and Aeronautics Society",
+      "University of Waterloo",
+      "Waterloo Computational Fluid Dynamics Engineering Consulting",
       "Fluid Mechanics Research Lab",
+      "Colony (YC F26)",
       "T-MOTOR",
-      "SJTU – VibeFlow",
+      "General Aviation",
     ],
   },
   {
     startOffset: 0.4,
     names: [
-      "Simantic",
-      "UTSM",
-      "Microchip Technology",
+      "BoardRepo",
+      "Waterloo Real-time Embedded Systems Lab",
       "Fuel Cell and Green Energy Lab — 20|20 Laboratory for Fuel Cell & Green Energy RD&D",
-      "Multi-Scale Additive Manufacturing Lab (MSAM)",
-      "AeroSoc, Waterloo Aviation and Aeronautics Society",
-      "University of Waterloo",
+      "Psycraft",
       "HOMLab",
-      "Colony (YC F26)",
-      "MKS Servo",
+      "Composites Research Group",
+      "Xometry",
+      "FibreSeek",
       "RoboHub",
-      "Ansys",
     ],
   },
 ] as const;
@@ -430,10 +476,10 @@ export type SponsorMarqueeRow = { entries: readonly SponsorEntry[]; startOffset:
 
 /**
  * The two rows resolved to roster entries. Throws while the module loads (so the build fails) if a name is
- * unknown or listed twice, or if any roster entry is left out: every organization must be in exactly one row.
+ * unknown or listed twice, or if any partner is left out: every partner must be in exactly one row.
  */
 export const sponsorMarqueeRows: readonly SponsorMarqueeRow[] = (() => {
-  const remaining = new Map<string, SponsorEntry>(sponsorLogos.map((entry) => [entry.name, entry]));
+  const remaining = new Map<string, SponsorEntry>(sponsorsBy("partner").map((entry) => [entry.name, entry]));
   const rows = sponsorRowAssignment.map(({ names, startOffset }) => ({
     startOffset,
     entries: names.map((name) => {

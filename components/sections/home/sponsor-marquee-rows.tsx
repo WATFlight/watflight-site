@@ -23,7 +23,7 @@ type SponsorMarqueeRowsProps = {
 };
 
 /**
- * Two independently looping sponsor rows (Sponsorship page, "Our partners"), the Home marquee's look and
+ * Two independently looping partner rows (Sponsorship page, "Partners"), the Home marquee's look and
  * behavior with more different organizations on screen at once. Every part is Home's: the same logo slots
  * (exact reserved geometry, text fallback in every slot, white artwork), sizes, gaps, edge fade, pause control,
  * client controller and `.sponsor-marquee*` styles.
@@ -35,7 +35,7 @@ type SponsorMarqueeRowsProps = {
  * into columns. The motion starts for both rows together, when the shared controller reports a stable track;
  * hovering or focusing anywhere in the marquee, or checking the one pause box, pauses both.
  *
- * Accessibility. The two rows are one list of all 23 organizations, each exposed once: the outer element is
+ * Accessibility. The two rows are one list of the partners, each exposed once: the outer element is
  * a `list` named by the section heading, each real entry a `listitem` (generic wrappers in between are
  * ignored by assistive technology), with the logo's alt text or the visible wordmark as its name. Every
  * loop copy is `aria-hidden`, `inert` and has empty alt text, and requests the same image URLs as the real
