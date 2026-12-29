@@ -6,6 +6,10 @@ Milestones so far: the foundation (tokens, type scale, fonts, shared shell and p
 
 ## Fonts
 
+**Since 2026-12-29 headings use Roboto Serif Expanded** (the variable font at 125% width, weight 450, lining figures; capitals for the hero, page titles and section titles), loaded by `next/font/google` in `app/layout.tsx` as `--font-roboto-serif` and applied through the `heading-wide` and `heading-caps` utilities in `app/globals.css`. The owner chose it from the "Testing New Visuals" experiments. It replaces Bunken: where the sections below name Bunken SC Wide or Std Wide, they record the earlier design. The `.otf` files stay in `app/fonts`, unused.
+
+The rest of this section describes the fonts as first built.
+
 | Family | Source | Loaded by |
 |---|---|---|
 | Geist (Regular, Medium) | Google Fonts | `next/font/google` in `app/layout.tsx`, `--font-geist` |

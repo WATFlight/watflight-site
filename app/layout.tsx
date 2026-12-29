@@ -1,7 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import type { Metadata } from 'next'
-import { Geist } from 'next/font/google'
-import localFont from 'next/font/local'
+import { Geist, Roboto_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SkipLink } from '@/components/layout/skip-link'
 import { SiteHeader } from '@/components/layout/site-header'
@@ -15,23 +14,12 @@ import './motion.css'
 // Geist covers navigation, buttons and body text (decision D17).
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 
-// Bunken Tech Sans (Buntype) covers display type: SC Wide for the hero and page titles, Std Wide for
-// the technical headings. The owner confirmed web-embedding rights; the files are the unmodified
-// originals in app/fonts, and next/font self-hosts them (with a metric-adjusted fallback to limit
-// layout shift). They feed the --font-bunken-* variables that globals.css reads.
-const bunkenSC = localFont({
-  src: './fonts/BunkenTechSansSCWide-Med.otf',
-  weight: '500',
-  style: 'normal',
-  variable: '--font-bunken-sc',
-  display: 'swap',
-})
-
-const bunkenStd = localFont({
-  src: './fonts/BunkenTechSansStdWide-Med.otf',
-  weight: '500',
-  style: 'normal',
-  variable: '--font-bunken-std',
+// Roboto Serif covers headings, set at 125% width (globals.css). The width and optical-size axes are
+// requested on top of weight; next/font downloads the variable font at build time and self-hosts it.
+const robotoSerif = Roboto_Serif({
+  subsets: ['latin'],
+  axes: ['opsz', 'wdth'],
+  variable: '--font-roboto-serif',
   display: 'swap',
 })
 
@@ -66,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     // suppressHydrationWarning: MotionBoot sets <html data-motion> before React hydrates (see components/motion).
-    <html lang="en" suppressHydrationWarning className={`dark ${geist.variable} ${bunkenSC.variable} ${bunkenStd.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${geist.variable} ${robotoSerif.variable}`}>
       <head>
         <MotionBoot />
       </head>

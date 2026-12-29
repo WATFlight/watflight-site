@@ -13,7 +13,7 @@ import type { AssetSlotId } from "@/content/assets";
 export type ProjectAction = { label: string; href: string; variant: "light" | "dark" };
 
 export const projectHero = {
-  // Lowercase source text: the SC Wide cut draws lowercase as small caps.
+  // Lowercase source text; the heading style sets it in capitals.
   titleLines: ["our", "UAV projects"] as const,
   intro: "Two separate development efforts, each exploring a different way to power electric flight.",
   goal: "The team’s shared goal is longer, smarter and more energy-efficient flight.",

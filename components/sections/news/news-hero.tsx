@@ -4,7 +4,7 @@ import { newsHero } from "@/content/news";
 
 /**
  * News page opening (frame 344:1129, 1440px reference): the page header (the page's one `h1` in
- * Bunken SC Wide, 56/66 from 1280px so "LATEST FROM" fits its column, and a short introduction) and, as a
+ * heading capitals, 56/66 from 1280px so "LATEST FROM" fits its column, and a short introduction) and, as a
  * separate block below it, the featured story as a card (`NewsFeaturedCard`). From 1024px the header is two
  * columns on the card's own 48% / 52% split, so the introduction starts on the same line as the card's picture
  * and sits on the heading's baseline; below that it stacks.

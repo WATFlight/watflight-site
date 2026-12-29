@@ -17,7 +17,7 @@ const navLinkClass =
 
 /**
  * Article page (`/news/[slug]`), a reusable editorial template (layout reference: an owner-supplied light-theme
- * article page, used for structure and spacing only; the page keeps the site's dark theme, Bunken faces, shared
+ * article page, used for structure and spacing only; the page keeps the site's dark theme, heading face, shared
  * header and footer; see docs/rebuild-notes.md, "News & Blog page"). From the top:
  *  1. a breadcrumb "News / [title]" (`nav` + `ol`; "News" links to /news, the title is plain text and wraps);
  *  2. the editorial header: category and date with the visible "SAMPLE ARTICLE" label, then the `h1` at the left

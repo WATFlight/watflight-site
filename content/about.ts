@@ -29,7 +29,7 @@ export type JourneyStage = {
 };
 
 export const journey = {
-  // The SC cut draws lowercase as small caps, so the source text stays lowercase (as on Home).
+  // The heading style sets this in capitals, so the source text stays lowercase (as on Home).
   title: "our journey",
   // Source: Notion, Teamspace Home: the three sustainability pillars.
   intro:

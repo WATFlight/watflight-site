@@ -11,13 +11,13 @@ export function ProjectEfforts() {
   return (
     <section aria-labelledby="project-efforts-heading">
       <PageContainer className="pt-16 pb-16 md:pt-20 md:pb-20 xl:pt-24 xl:pb-24">
-        {/* The SC cut draws the lowercase source as small caps, like Home's "what we are building". */}
+        {/* Capitals, like Home's "what we are building". */}
         <SectionHeading
           as="h2"
           size="h2"
           id="project-efforts-heading"
           title={projectEfforts.title}
-          titleClassName="font-(family-name:--font-display-sc)"
+          titleClassName="heading-caps"
         />
 
         <ul role="list" className="mt-8 grid gap-6 md:mt-12 md:grid-cols-2 lg:gap-8">

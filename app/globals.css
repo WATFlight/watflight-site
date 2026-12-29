@@ -34,17 +34,14 @@
      arbitrary `min-[1440px]:` variant is emitted before the named breakpoints and gets overridden. */
   --breakpoint-frame: 90rem;
 
-  /* Fonts. All three families are loaded by next/font in app/layout.tsx, which sets the variables
-     read here on <html>:
-       --font-geist       Geist (Google Fonts)
-       --font-bunken-sc   Bunken Tech Sans SC Wide Medium  (self-hosted from app/fonts)
-       --font-bunken-std  Bunken Tech Sans Std Wide Medium (self-hosted from app/fonts)
-     The Bunken files are the unmodified originals; the owner confirmed web-embedding rights (see
-     docs/rebuild-notes.md). The system stacks after each variable are only a safety net for the
-     moment before the fonts load or if they fail, and do not match the comps. */
+  /* Fonts. Both families are loaded by next/font in app/layout.tsx, which sets the variables read
+     here on <html>:
+       --font-geist         Geist: body, navigation and buttons
+       --font-roboto-serif  Roboto Serif: headings, at 125% width (`heading-wide`, `heading-caps`)
+     The system stacks after each variable are only a safety net for the moment before the fonts load
+     or if they fail. */
   --font-body: var(--font-geist), 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-display-sc: var(--font-bunken-sc, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif);
-  --font-display-std: var(--font-bunken-std, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif);
+  --font-heading: var(--font-roboto-serif), ui-serif, Georgia, 'Times New Roman', serif;
 }
 
 /* ==========================================================================
@@ -53,13 +50,27 @@
    Body and label styles do not change with width.
    ========================================================================== */
 
-/* Display Hero: Bunken Tech Sans SC Wide Medium, 80/88.
-   The SC cut draws lowercase letters as small caps natively, so no `font-variant-caps` is applied:
-   synthesizing small caps on top of the real font shrinks them a second time (measured: 491px ->
-   405px for "our mission" at 64px). Without the font the fallback shows plain system-sans text. */
+/* The heading face: Roboto Serif Expanded (the variable font's 125% width), weight 450, lining
+   figures. The optical size follows the font size (the browser default). `heading-caps` is the same
+   face in capitals, for the hero, page titles and section titles. */
+@utility heading-wide {
+  font-family: var(--font-heading);
+  font-stretch: 125%;
+  font-weight: 450;
+  font-variant-numeric: lining-nums;
+}
+
+@utility heading-caps {
+  font-family: var(--font-heading);
+  font-stretch: 125%;
+  font-weight: 450;
+  font-variant-numeric: lining-nums;
+  text-transform: uppercase;
+}
+
+/* Display Hero: heading capitals, 80/88. */
 @utility type-display-hero {
-  font-family: var(--font-display-sc);
-  font-weight: 500;
+  @apply heading-caps;
   /* Phones: sized so "BUILDING THE" (9.28em wide in this face) fits between the 20px page margins,
      which keeps the headline to three lines with no word left alone: 29.7px at 320px, 35.6px at
      375px, and 40px from about 416px up. Line height keeps the 1.1 ratio. */
@@ -77,10 +88,9 @@
   }
 }
 
-/* Display Page: Bunken Tech Sans SC Wide Medium, 64/72 (same small-caps note as Display Hero) */
+/* Display Page: heading capitals, 64/72 */
 @utility type-display-page {
-  font-family: var(--font-display-sc);
-  font-weight: 500;
+  @apply heading-caps;
   font-size: 2rem;
   line-height: 2.375rem;
   letter-spacing: 0;
@@ -94,10 +104,9 @@
   }
 }
 
-/* Heading/H2: Bunken Tech Sans Std Wide Medium, 36/44 */
+/* Heading/H2: heading face, 36/44 */
 @utility type-h2 {
-  font-family: var(--font-display-std);
-  font-weight: 500;
+  @apply heading-wide;
   font-size: 1.625rem;
   line-height: 2rem;
   letter-spacing: 0;
@@ -111,10 +120,9 @@
   }
 }
 
-/* Heading/H3: Bunken Tech Sans Std Wide Medium, 28/36 */
+/* Heading/H3: heading face, 28/36 */
 @utility type-h3 {
-  font-family: var(--font-display-std);
-  font-weight: 500;
+  @apply heading-wide;
   font-size: 1.375rem;
   line-height: 1.75rem;
   letter-spacing: 0;
@@ -128,10 +136,9 @@
   }
 }
 
-/* Heading/H4: Bunken Tech Sans Std Wide Medium, 22/30 */
+/* Heading/H4: heading face, 22/30 */
 @utility type-h4 {
-  font-family: var(--font-display-std);
-  font-weight: 500;
+  @apply heading-wide;
   font-size: 1.25rem;
   line-height: 1.75rem;
   letter-spacing: 0;
